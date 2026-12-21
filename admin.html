@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — Mascloth CMS</title>
+  <title>Admin Panel — Mascloth CMS (Auto-Save GitHub)</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased pb-20">
@@ -16,17 +16,46 @@
       </div>
       <div class="flex items-center gap-2">
         <a href="index.html" target="_blank" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded font-medium">Lihat Web</a>
-        <button onclick="saveDraft()" class="text-xs bg-amber-600 hover:bg-amber-500 px-3 py-2 rounded font-semibold">Simpan Pratinjau</button>
-        <button onclick="downloadJSON()" class="text-xs bg-emerald-600 hover:bg-emerald-500 px-3 py-2 rounded font-semibold">Download data.json</button>
+        <button onclick="saveToGitHub()" id="btn-save" class="text-xs bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded font-semibold transition">
+          Simpan ke GitHub
+        </button>
       </div>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto px-5 mt-8 space-y-6">
-    <!-- Info Box -->
-    <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm p-4 rounded-lg">
-      <strong>Cara pakai:</strong> Edit konten atau pilih foto PNG/JPG di bawah &rarr; klik <b>Simpan Pratinjau</b> untuk cek hasil di web &rarr; jika sudah cocok, klik <b>Download data.json</b> lalu unggah (timpa) file <code>data.json</code> di repository GitHub Anda.
-    </div>
+    <!-- Status Notifikasi -->
+    <div id="status-box" class="hidden text-xs sm:text-sm p-4 rounded-lg border font-medium"></div>
+
+    <!-- Koneksi GitHub API -->
+    <section class="bg-slate-800 text-white p-6 rounded-xl shadow-sm space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+        <h2 class="font-bold text-base">Koneksi Auto-Save GitHub</h2>
+        <span class="text-[11px] bg-slate-700 text-amber-300 px-2.5 py-0.5 rounded-full">Hanya disimpan di browser Anda</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-[11px] text-slate-300 mb-1">Username GitHub</label>
+          <input id="gh-owner" placeholder="contoh: mascloth" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-300 mb-1">Nama Repository</label>
+          <input id="gh-repo" placeholder="contoh: landing-page" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-300 mb-1">Branch (biasanya main)</label>
+          <input id="gh-branch" value="main" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-300 mb-1">Personal Access Token (PAT)</label>
+          <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxx" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <p class="text-[11px] text-slate-400">Setelah simpan ke GitHub, web akan otomatis berubah dalam ~1–2 menit.</p>
+        <button onclick="saveGHConfig()" class="text-xs bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded font-semibold">Simpan Pengaturan Koneksi</button>
+      </div>
+    </section>
 
     <!-- Identitas & Kontak -->
     <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
@@ -80,20 +109,52 @@
         <h2 class="font-bold text-base">Galeri Portofolio</h2>
         <button onclick="addGaleri()" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded font-medium hover:bg-slate-700">+ Tambah Foto</button>
       </div>
-      <p class="text-xs text-slate-500">Pilih file <b>PNG / JPG / WebP</b> langsung dari perangkat. Foto otomatis dikompres agar website tetap ringan.</p>
+      <p class="text-xs text-slate-500">Pilih file <b>PNG / JPG / WebP</b> langsung dari perangkat. Foto otomatis dikompres agar ukuran <code>data.json</code> tetap ringan.</p>
       <div id="list-galeri" class="space-y-3"></div>
     </section>
 
-    <!-- Reset Draft -->
+    <!-- Reset -->
     <div class="text-right">
-      <button onclick="resetDraft()" class="text-xs text-slate-500 hover:text-red-600 underline">Hapus pratinjau lokal &amp; muat ulang dari data.json</button>
+      <button onclick="downloadJSON()" class="text-xs text-slate-600 hover:text-slate-900 underline mr-4">Cadangan: Download data.json</button>
+      <button onclick="resetDraft()" class="text-xs text-slate-500 hover:text-red-600 underline">Muat ulang dari data.json server</button>
     </div>
   </main>
 
   <script>
     let state = { layanan: [], galeri: [], stats: [], misi: [] };
 
+    function showStatus(msg, type = 'info') {
+      const box = document.getElementById('status-box');
+      box.className = 'text-xs sm:text-sm p-4 rounded-lg border font-medium ';
+      if (type === 'success') box.className += 'bg-emerald-50 border-emerald-200 text-emerald-800';
+      else if (type === 'error') box.className += 'bg-red-50 border-red-200 text-red-800';
+      else box.className += 'bg-amber-50 border-amber-200 text-amber-900';
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadGHConfig() {
+      const cfg = JSON.parse(localStorage.getItem('mascloth_gh_cfg') || '{}');
+      document.getElementById('gh-owner').value = cfg.owner || '';
+      document.getElementById('gh-repo').value = cfg.repo || '';
+      document.getElementById('gh-branch').value = cfg.branch || 'main';
+      document.getElementById('gh-token').value = cfg.token || '';
+    }
+
+    function saveGHConfig() {
+      const cfg = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim(),
+        branch: document.getElementById('gh-branch').value.trim() || 'main',
+        token: document.getElementById('gh-token').value.trim()
+      };
+      localStorage.setItem('mascloth_gh_cfg', JSON.stringify(cfg));
+      showStatus('Pengaturan koneksi GitHub disimpan di browser ini.', 'success');
+    }
+
     async function init() {
+      loadGHConfig();
       const saved = localStorage.getItem('mascloth_cms_data');
       if (saved) {
         state = JSON.parse(saved);
@@ -167,7 +228,6 @@
     function uploadFoto(event, index) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
@@ -177,10 +237,8 @@
           const scale = Math.min(1, MAX_WIDTH / img.width);
           canvas.width = img.width * scale;
           canvas.height = img.height * scale;
-
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
           state.galeri[index].img = canvas.toDataURL('image/jpeg', 0.8);
           renderGaleri();
         };
@@ -193,15 +251,77 @@
     function addLayanan() { state.layanan.push({ nama: '', desk: '' }); renderLayanan(); }
     function addGaleri() { state.galeri.push({ judul: '', kategori: 'Apparel', img: '' }); renderGaleri(); }
 
-    function saveDraft() {
+    // Encode UTF-8 ke Base64 dengan aman
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function saveToGitHub() {
       collectForm();
       localStorage.setItem('mascloth_cms_data', JSON.stringify(state));
-      alert('Pratinjau tersimpan! Klik "Lihat Web" untuk mengecek hasilnya.');
+
+      const owner = document.getElementById('gh-owner').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const token = document.getElementById('gh-token').value.trim();
+
+      if (!owner || !repo || !token) {
+        showStatus('Isi Username GitHub, Nama Repository, dan Personal Access Token terlebih dahulu di kotak Koneksi GitHub.', 'error');
+        return;
+      }
+      saveGHConfig();
+
+      const btn = document.getElementById('btn-save');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        // 1. Ambil SHA file data.json saat ini (jika sudah ada)
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          sha = getData.sha;
+        }
+
+        // 2. Commit perubahan data.json ke GitHub
+        const content = utf8ToBase64(JSON.stringify(state, null, 2));
+        const body = {
+          message: 'Update konten landing page via Mascloth CMS',
+          content,
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const err = await putRes.json();
+          throw new Error(err.message || 'Gagal menyimpan ke GitHub');
+        }
+
+        showStatus('Berhasil disimpan ke GitHub! Tampilan web utama akan otomatis diperbarui dalam 1–2 menit.', 'success');
+      } catch (e) {
+        showStatus('Error: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan ke GitHub';
+      }
     }
 
     function downloadJSON() {
       collectForm();
-      localStorage.setItem('mascloth_cms_data', JSON.stringify(state));
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -210,7 +330,7 @@
     }
 
     function resetDraft() {
-      if (confirm('Hapus pratinjau lokal dan muat ulang dari data.json asli?')) {
+      if (confirm('Hapus pratinjau lokal dan muat ulang data terbaru dari data.json?')) {
         localStorage.removeItem('mascloth_cms_data');
         location.reload();
       }
