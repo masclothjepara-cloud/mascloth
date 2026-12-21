@@ -6,15 +6,19 @@
   <title>Mascloth — Konveksi, Sablon, Bordir & Percetakan Jepara</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Animasi Scroll (AOS) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <style>
     body { font-family: 'Open Sans', sans-serif; }
     h1, h2, h3, h4, .font-heading { font-family: 'Montserrat', sans-serif; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
   </style>
 </head>
-<body class="bg-white text-slate-800 antialiased">
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+  <!-- Navbar Glassmorphism -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
       <a href="#" class="flex flex-col leading-none">
         <span class="font-heading text-xl font-extrabold tracking-wide text-slate-900">
@@ -26,32 +30,40 @@
         <a href="#beranda" class="hover:text-amber-600 transition">Beranda</a>
         <a href="#tentang" class="hover:text-amber-600 transition">Tentang</a>
         <a href="#produk" class="hover:text-amber-600 transition">Produk</a>
+        <a href="#cara-order" class="hover:text-amber-600 transition">Cara Order</a>
         <a href="#galeri" class="hover:text-amber-600 transition">Galeri</a>
-        <a href="#kontak" class="hover:text-amber-600 transition">Hubungi Kami</a>
+        <a href="#faq" class="hover:text-amber-600 transition">FAQ</a>
       </nav>
-      <a id="el-wa-nav" href="#" target="_blank" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold uppercase px-4 py-2.5 rounded transition">
+      <a id="el-wa-nav" href="#" target="_blank" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold uppercase px-4 py-2.5 rounded-lg transition shadow-sm">
         Chat WA
       </a>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section id="beranda" class="relative min-h-[78vh] flex items-center justify-center bg-slate-900 text-white">
-    <div class="relative z-10 max-w-4xl mx-auto px-5 text-center py-20">
-      <p id="el-hero-label" class="text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-amber-400 mb-4"></p>
-      <h1 id="el-hero-title" class="font-heading text-3xl sm:text-5xl font-extrabold leading-tight"></h1>
+  <!-- Hero Section -->
+  <section id="beranda" class="relative min-h-[82vh] flex items-center justify-center bg-slate-900 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-black"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-600/15 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-5 text-center py-20" data-aos="fade-up">
+      <p id="el-hero-label" class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-4 py-1.5 rounded-full mb-5"></p>
+      <h1 id="el-hero-title" class="font-heading text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight"></h1>
       <p id="el-hero-desc" class="mt-5 text-sm sm:text-base md:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed"></p>
-      <div class="mt-9">
-        <a id="el-wa-hero" href="#" target="_blank" class="inline-block bg-amber-600 hover:bg-amber-500 text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded transition shadow-lg">
-          Hubungi Kami
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a id="el-wa-hero" href="#" target="_blank" class="inline-block bg-amber-600 hover:bg-amber-500 text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition shadow-lg hover:-translate-y-0.5">
+          Konsultasi Gratis
+        </a>
+        <a href="#galeri" class="inline-block border border-slate-600 hover:border-amber-400 text-slate-200 hover:text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition">
+          Lihat Portofolio
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Tentang -->
+  <!-- Tentang Kami -->
   <section id="tentang" class="max-w-6xl mx-auto px-5 py-20">
-    <div class="max-w-3xl">
+    <div class="max-w-3xl" data-aos="fade-up">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Tentang Kami</p>
       <h2 id="el-tentang-title" class="font-heading text-2xl md:text-3xl font-bold text-slate-900 mb-5"></h2>
       <p id="el-tentang-p1" class="text-slate-600 leading-relaxed text-sm md:text-base mb-4"></p>
@@ -62,46 +74,118 @@
   <!-- Visi & Misi -->
   <section class="bg-slate-50 border-y border-slate-200 py-16">
     <div class="max-w-6xl mx-auto px-5 grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div class="bg-white p-8 rounded-lg border border-slate-200">
+      <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition" data-aos="fade-right">
         <h3 class="font-heading text-lg font-bold text-amber-600 uppercase tracking-wider mb-3">Visi</h3>
         <p id="el-visi" class="text-slate-600 leading-relaxed text-sm md:text-base"></p>
       </div>
-      <div class="bg-white p-8 rounded-lg border border-slate-200">
+      <div class="bg-white p-8 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition" data-aos="fade-left">
         <h3 class="font-heading text-lg font-bold text-amber-600 uppercase tracking-wider mb-3">Misi</h3>
         <ul id="el-misi" class="space-y-2 text-slate-600 text-sm md:text-base"></ul>
       </div>
     </div>
   </section>
 
-  <!-- Layanan -->
+  <!-- Produk & Layanan -->
   <section id="produk" class="max-w-6xl mx-auto px-5 py-20">
-    <div class="text-center max-w-2xl mx-auto mb-12">
+    <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Layanan Kami</p>
       <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Produk &amp; Layanan</h2>
     </div>
     <div id="el-layanan" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
   </section>
 
+  <!-- Alur Pemesanan 4 Langkah -->
+  <section id="cara-order" class="bg-slate-50 border-y border-slate-200 py-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Cara Pemesanan</p>
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Mudah dalam 4 Langkah</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-heading font-bold text-slate-900 mb-1.5">Konsultasi &amp; Desain</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Diskusikan kebutuhan produk, desain, dan jumlah pesanan melalui WhatsApp.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-heading font-bold text-slate-900 mb-1.5">Penawaran &amp; DP</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pilih bahan, konfirmasi estimasi harga &amp; waktu pengerjaan, lalu pembayaran DP.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-heading font-bold text-slate-900 mb-1.5">Proses Produksi</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pesanan dikerjakan oleh tim produksi dengan standar jahit, sablon, atau cetak rapi.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">04</div>
+          <h3 class="font-heading font-bold text-slate-900 mb-1.5">QC &amp; Pengiriman</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pengecekan kualitas akhir sebelum barang diambil di workshop atau dikirim ke alamat Anda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Statistik -->
   <section class="bg-slate-900 text-white py-14">
-    <div id="el-stats" class="max-w-6xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center"></div>
+    <div id="el-stats" class="max-w-6xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center" data-aos="zoom-in"></div>
   </section>
 
   <!-- Galeri -->
   <section id="galeri" class="max-w-6xl mx-auto px-5 py-20">
-    <div class="text-center mb-12">
+    <div class="text-center mb-12" data-aos="fade-up">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Galeri</p>
       <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Hasil Produksi Kami</h2>
     </div>
     <div id="el-galeri" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
   </section>
 
+  <!-- FAQ Accordion -->
+  <section id="faq" class="bg-slate-50 border-y border-slate-200 py-20">
+    <div class="max-w-3xl mx-auto px-5">
+      <div class="text-center mb-10" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Tanya Jawab</p>
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Pertanyaan Umum</h2>
+      </div>
+      <div class="space-y-3" data-aos="fade-up">
+        <details class="group bg-white border border-slate-200 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-semibold text-sm sm:text-base text-slate-900">
+            <span>Apakah bisa dibantu jika belum punya desain?</span>
+            <span class="faq-icon text-amber-600 text-xl font-bold transition-transform duration-200">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">Bisa. Anda cukup kirimkan konsep, sketsa kasar, atau referensi yang diinginkan, dan tim kami akan bantu menyesuaikan hingga siap produksi.</p>
+        </details>
+        <details class="group bg-white border border-slate-200 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-semibold text-sm sm:text-base text-slate-900">
+            <span>Berapa minimal pemesanan?</span>
+            <span class="faq-icon text-amber-600 text-xl font-bold transition-transform duration-200">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">Minimal order bervariasi tergantung jenis produk dan teknik sablon/bordir. Silakan hubungi kami via WhatsApp untuk informasi pastinya.</p>
+        </details>
+        <details class="group bg-white border border-slate-200 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-semibold text-sm sm:text-base text-slate-900">
+            <span>Apakah bisa pesan ukuran anak hingga jumbo?</span>
+            <span class="faq-icon text-amber-600 text-xl font-bold transition-transform duration-200">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">Bisa. Kami melayani ukuran lengkap mulai dari ukuran anak hingga dewasa jumbo (XXL–4XL) dengan pilihan lengan pendek, panjang, atau 3/4.</p>
+        </details>
+        <details class="group bg-white border border-slate-200 rounded-xl p-5 cursor-pointer">
+          <summary class="flex items-center justify-between font-heading font-semibold text-sm sm:text-base text-slate-900">
+            <span>Apakah bisa kirim ke luar Jepara?</span>
+            <span class="faq-icon text-amber-600 text-xl font-bold transition-transform duration-200">+</span>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">Bisa. Kami melayani pengiriman ke seluruh wilayah Indonesia menggunakan jasa ekspedisi atau kargo sesuai kesepakatan.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="bg-amber-600 text-white py-16">
-    <div class="max-w-4xl mx-auto px-5 text-center">
+    <div class="max-w-4xl mx-auto px-5 text-center" data-aos="fade-up">
       <h2 class="font-heading text-2xl md:text-4xl font-extrabold">Mau Bikin Seragam atau Cetak Custom?</h2>
       <p class="mt-3 text-amber-100 text-sm md:text-base">Konsultasikan desain, bahan, dan jumlah pesanan Anda bersama tim kami.</p>
-      <a id="el-wa-cta" href="#" target="_blank" class="inline-block mt-7 bg-slate-900 hover:bg-slate-800 text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded transition">
+      <a id="el-wa-cta" href="#" target="_blank" class="inline-block mt-7 bg-slate-900 hover:bg-slate-800 text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition shadow-lg hover:-translate-y-0.5">
         Hubungi Kami via WhatsApp
       </a>
     </div>
@@ -132,6 +216,14 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
+  <a id="el-wa-float" href="#" target="_blank" aria-label="Chat WhatsApp"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full shadow-xl transition hover:-translate-y-1">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    <span class="hidden sm:inline text-xs font-bold tracking-wide">Chat WA</span>
+  </a>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -142,7 +234,6 @@
         if (res.ok) data = await res.json();
       } catch (e) {}
 
-      // Gunakan pratinjau localStorage jika ada perubahan dari admin.html
       const localDraft = localStorage.getItem('mascloth_cms_data');
       if (localDraft) data = JSON.parse(localDraft);
       if (!data) return;
@@ -160,7 +251,7 @@
       document.getElementById('el-visi').textContent = data.visi;
       document.getElementById('el-alamat').textContent = data.alamat;
 
-      ['el-wa-nav', 'el-wa-hero', 'el-wa-cta', 'el-wa-footer'].forEach(id => {
+      ['el-wa-nav', 'el-wa-hero', 'el-wa-cta', 'el-wa-footer', 'el-wa-float'].forEach(id => {
         document.getElementById(id).href = waLink;
       });
       document.getElementById('el-wa-footer').textContent = data.waDisplay;
@@ -168,27 +259,29 @@
       igEl.href = `https://instagram.com/${data.instagram}`;
       igEl.textContent = '@' + data.instagram;
 
-      document.getElementById('el-misi').innerHTML = data.misi
+      document.getElementById('el-misi').innerHTML = (data.misi || [])
         .map(m => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">&#10003;</span><span>${m}</span></li>`).join('');
 
-      document.getElementById('el-layanan').innerHTML = data.layanan
-        .map(l => `<div class="border border-slate-200 rounded-lg p-7 hover:border-amber-500 transition">
+      document.getElementById('el-layanan').innerHTML = (data.layanan || [])
+        .map((l, i) => `<div class="border border-slate-200 rounded-xl p-7 hover:border-amber-500 hover:-translate-y-1 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
           <h3 class="font-heading text-base font-bold text-slate-900 mb-2">${l.nama}</h3>
           <p class="text-sm text-slate-600 leading-relaxed">${l.desk}</p>
         </div>`).join('');
 
-      document.getElementById('el-stats').innerHTML = data.stats
+      document.getElementById('el-stats').innerHTML = (data.stats || [])
         .map(s => `<div><div class="font-heading text-3xl md:text-4xl font-extrabold text-amber-400">${s.value}</div>
           <p class="mt-2 text-xs uppercase tracking-wider text-slate-300">${s.label}</p></div>`).join('');
 
-      document.getElementById('el-galeri').innerHTML = data.galeri
-        .map(g => `<div>
-          <div class="aspect-[4/3] bg-slate-100 border border-slate-200 rounded-lg overflow-hidden flex items-center justify-center">
-            ${g.img ? `<img src="${g.img}" class="w-full h-full object-cover" alt="${g.judul}">` : `<span class="text-xs text-slate-400">${g.judul}</span>`}
+      document.getElementById('el-galeri').innerHTML = (data.galeri || [])
+        .map((g, i) => `<div class="group" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
+          <div class="aspect-[4/3] bg-slate-100 border border-slate-200 rounded-xl overflow-hidden flex items-center justify-center shadow-sm">
+            ${g.img ? `<img src="${g.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${g.judul}">` : `<span class="text-xs text-slate-400">${g.judul}</span>`}
           </div>
-          <h3 class="mt-2 font-semibold text-sm text-slate-800">${g.judul}</h3>
+          <h3 class="mt-2.5 font-semibold text-sm text-slate-800">${g.judul}</h3>
           <p class="text-xs text-slate-500">${g.kategori}</p>
         </div>`).join('');
+
+      AOS.init({ duration: 700, once: true, offset: 60 });
     }
     loadSite();
   </script>
