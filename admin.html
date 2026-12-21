@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Mascloth CMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased pb-20">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+      <div class="font-bold tracking-wide text-sm sm:text-base">
+        MASCLOTH <span class="text-amber-400">CMS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" target="_blank" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded font-medium">Lihat Web</a>
+        <button onclick="saveDraft()" class="text-xs bg-amber-600 hover:bg-amber-500 px-3 py-2 rounded font-semibold">Simpan Pratinjau</button>
+        <button onclick="downloadJSON()" class="text-xs bg-emerald-600 hover:bg-emerald-500 px-3 py-2 rounded font-semibold">Download data.json</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 mt-8 space-y-6">
+    <!-- Info Box -->
+    <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm p-4 rounded-lg">
+      <strong>Cara pakai:</strong> Edit konten di bawah &rarr; klik <b>Simpan Pratinjau</b> untuk langsung cek di halaman web &rarr; jika sudah cocok, klik <b>Download data.json</b> lalu unggah (timpa) file <code>data.json</code> di repository GitHub Anda.
+    </div>
+
+    <!-- Identitas & Kontak -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-bold text-base border-b pb-2">Identitas &amp; Kontak</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label class="block text-xs font-semibold mb-1">Nama Brand</label><input id="f-brand" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Tagline</label><input id="f-tagline" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Nomor WA (format 628...)</label><input id="f-wa" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Tampilan Nomor WA</label><input id="f-waDisplay" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Username Instagram (tanpa @)</label><input id="f-instagram" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Alamat Workshop</label><input id="f-alamat" class="w-full border rounded px-3 py-2 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- Hero & Tentang -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+      <h2 class="font-bold text-base border-b pb-2">Hero &amp; Profil Tentang Kami</h2>
+      <div class="space-y-3">
+        <div><label class="block text-xs font-semibold mb-1">Label Kecil Hero</label><input id="f-heroLabel" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Judul Utama Hero</label><input id="f-heroTitle" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Deskripsi Hero</label><textarea id="f-heroDesc" rows="2" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
+        <div><label class="block text-xs font-semibold mb-1">Judul Tentang Kami</label><input id="f-tentangTitle" class="w-full border rounded px-3 py-2 text-sm"></div>
+        <div><label class="block text-xs font-semibold mb-1">Paragraf 1</label><textarea id="f-tentangP1" rows="2" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
+        <div><label class="block text-xs font-semibold mb-1">Paragraf 2</label><textarea id="f-tentangP2" rows="2" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
+        <div><label class="block text-xs font-semibold mb-1">Visi</label><textarea id="f-visi" rows="2" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
+        <div><label class="block text-xs font-semibold mb-1">Misi (1 baris = 1 poin)</label><textarea id="f-misi" rows="4" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
+      </div>
+    </section>
+
+    <!-- Daftar Layanan -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h2 class="font-bold text-base">Daftar Produk &amp; Layanan</h2>
+        <button onclick="addLayanan()" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded font-medium hover:bg-slate-700">+ Tambah Layanan</button>
+      </div>
+      <div id="list-layanan" class="space-y-3"></div>
+    </section>
+
+    <!-- Daftar Galeri -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h2 class="font-bold text-base">Galeri Portofolio</h2>
+        <button onclick="addGaleri()" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded font-medium hover:bg-slate-700">+ Tambah Foto</button>
+      </div>
+      <p class="text-xs text-slate-500">Isi kolom <b>Link/Path Foto</b> dengan URL gambar atau path lokal seperti <code>img/kaos.jpg</code>.</p>
+      <div id="list-galeri" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script>
+    let state = { layanan: [], galeri: [], stats: [], misi: [] };
+
+    async function init() {
+      const saved = localStorage.getItem('mascloth_cms_data');
+      if (saved) {
+        state = JSON.parse(saved);
+      } else {
+        try {
+          const res = await fetch('data.json?t=' + Date.now());
+          if (res.ok) state = await res.json();
+        } catch (e) {}
+      }
+      fillForm();
+    }
+
+    function fillForm() {
+      ['brand','tagline','wa','waDisplay','instagram','alamat','heroLabel','heroTitle','heroDesc','tentangTitle','tentangP1','tentangP2','visi']
+        .forEach(k => document.getElementById('f-' + k).value = state[k] || '');
+      document.getElementById('f-misi').value = (state.misi || []).join('\n');
+      renderLayanan();
+      renderGaleri();
+    }
+
+    function collectForm() {
+      ['brand','tagline','wa','waDisplay','instagram','alamat','heroLabel','heroTitle','heroDesc','tentangTitle','tentangP1','tentangP2','visi']
+        .forEach(k => state[k] = document.getElementById('f-' + k).value.trim());
+      state.misi = document.getElementById('f-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderLayanan() {
+      const box = document.getElementById('list-layanan');
+      box.innerHTML = state.layanan.map((item, i) => `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 p-3 bg-slate-50 border rounded-lg items-center">
+          <input value="${item.nama}" oninput="state.layanan[${i}].nama=this.value" placeholder="Nama Layanan" class="md:col-span-4 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <input value="${item.desk}" oninput="state.layanan[${i}].desk=this.value" placeholder="Deskripsi singkat" class="md:col-span-7 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <button onclick="state.layanan.splice(${i},1);renderLayanan()" class="md:col-span-1 text-xs text-red-600 font-semibold hover:underline">Hapus</button>
+        </div>`).join('');
+    }
+
+    function renderGaleri() {
+      const box = document.getElementById('list-galeri');
+      box.innerHTML = state.galeri.map((item, i) => `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 p-3 bg-slate-50 border rounded-lg items-center">
+          <input value="${item.judul}" oninput="state.galeri[${i}].judul=this.value" placeholder="Judul Foto" class="md:col-span-4 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <input value="${item.kategori}" oninput="state.galeri[${i}].kategori=this.value" placeholder="Kategori (Apparel/Percetakan)" class="md:col-span-3 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <input value="${item.img}" oninput="state.galeri[${i}].img=this.value" placeholder="img/foto.jpg atau URL" class="md:col-span-4 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <button onclick="state.galeri.splice(${i},1);renderGaleri()" class="md:col-span-1 text-xs text-red-600 font-semibold hover:underline">Hapus</button>
+        </div>`).join('');
+    }
+
+    function addLayanan() { state.layanan.push({ nama: '', desk: '' }); renderLayanan(); }
+    function addGaleri() { state.galeri.push({ judul: '', kategori: 'Apparel', img: '' }); renderGaleri(); }
+
+    function saveDraft() {
+      collectForm();
+      localStorage.setItem('mascloth_cms_data', JSON.stringify(state));
+      alert('Pratinjau tersimpan! Klik "Lihat Web" untuk mengecek hasilnya.');
+    }
+
+    function downloadJSON() {
+      collectForm();
+      localStorage.setItem('mascloth_cms_data', JSON.stringify(state));
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.json';
+      a.click();
+    }
+
+    init();
+  </script>
+</body>
+</html>
