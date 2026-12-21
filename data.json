@@ -1,0 +1,40 @@
+{
+  "brand": "MASCLOTH",
+  "tagline": "Konveksi & Percetakan",
+  "wa": "6281234567890",
+  "waDisplay": "0812-3456-7890",
+  "instagram": "mascloth_id",
+  "alamat": "Desa Wonorejo, Kecamatan Jepara, Kabupaten Jepara, Jawa Tengah.",
+  "heroLabel": "Mascloth Jepara",
+  "heroTitle": "Konveksi Apparel & Percetakan Terpercaya dan Dapat Diandalkan",
+  "heroDesc": "Melayani pembuatan kaos, polo, jersey, seragam PDH/PDL, rompi, hingga produk percetakan seperti banner, bendera, dan umbul-umbul dengan hasil rapi.",
+  "tentangTitle": "Solusi Satu Pintu untuk Kebutuhan Konveksi & Cetak Anda",
+  "tentangP1": "Mascloth adalah usaha yang bergerak di bidang konveksi, sablon, bordir, dan percetakan yang berlokasi di Desa Wonorejo, Kecamatan Jepara, Kabupaten Jepara.",
+  "tentangP2": "Kami berpengalaman menghasilkan beragam produk garment seperti kaos oblong, kaos polo, jersey olahraga, seragam PDH/PDL, dan rompi, serta kebutuhan percetakan mulai dari banner, bendera, umbul-umbul, stiker, sertifikat, hingga suvenir.",
+  "visi": "Menjadi mitra konveksi dan percetakan masa kini yang terpercaya dan dapat diandalkan oleh masyarakat luas dengan mengutamakan kualitas produksi, harga terjangkau, dan pelayanan prima.",
+  "misi": [
+    "Menyediakan kebutuhan apparel dan percetakan custom berkualitas rapi.",
+    "Memberikan kemudahan konsultasi desain sesuai anggaran pelanggan.",
+    "Membangun kerja sama jangka panjang dengan komunitas, instansi, dan pelaku usaha.",
+    "Menjaga ketepatan waktu pengerjaan di setiap pesanan."
+  ],
+  "stats": [
+    { "value": "1.000+", "label": "Kapasitas Produksi / Bulan" },
+    { "value": "100+", "label": "Klien & Komunitas" },
+    { "value": "XS–4XL", "label": "Pilihan Ukuran Lengkap" },
+    { "value": "100%", "label": "Desain Custom Bebas" }
+  ],
+  "layanan": [
+    { "nama": "Kaos & Polo Custom", "desk": "Tersedia ukuran anak hingga dewasa jumbo dengan pilihan sablon plastisol, rubber, DTF, atau bordir komputer." },
+    { "nama": "Seragam PDH, PDL & Rompi", "desk": "Cocok untuk seragam kerja karyawan, dinas lapangan, organisasi, dan komunitas dengan jahitan kuat dan presisi." },
+    { "nama": "Jersey Full Print", "desk": "Jersey olahraga tim futsal, badminton, lari, dan komunitas dengan desain bebas dan bahan nyaman." },
+    { "nama": "Bendera & Umbul-umbul", "desk": "Cetak bendera organisasi, event, atau komunitas serta umbul-umbul dengan warna tajam dan finishing rapi." },
+    { "nama": "Banner & Stiker", "desk": "Media promosi indoor dan outdoor seperti spanduk, x-banner, serta stiker custom untuk bisnis dan acara." },
+    { "nama": "Sertifikat & Suvenir", "desk": "Pencetakan sertifikat seminar, perlombaan, dan aneka suvenir acara siap pakai." }
+  ],
+  "galeri": [
+    { "judul": "Contoh Kaos & Polo", "kategori": "Apparel", "img": "" },
+    { "judul": "Contoh Seragam PDH / PDL", "kategori": "Apparel", "img": "" },
+    { "judul": "Contoh Banner & Bendera", "kategori": "Percetakan", "img": "" }
+  ]
+}
