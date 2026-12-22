@@ -6,7 +6,6 @@
   <title>Mascloth — Konveksi, Sablon, Bordir & Percetakan Jepara</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Animasi Scroll (AOS) -->
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <style>
     body { font-family: 'Open Sans', sans-serif; }
@@ -26,11 +25,11 @@
         </span>
         <span id="el-tagline" class="text-[10px] font-semibold tracking-widest text-slate-500 uppercase mt-0.5">Konveksi &amp; Percetakan</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
         <a href="#beranda" class="hover:text-amber-600 transition">Beranda</a>
         <a href="#tentang" class="hover:text-amber-600 transition">Tentang</a>
         <a href="#produk" class="hover:text-amber-600 transition">Produk</a>
-        <a href="#cara-order" class="hover:text-amber-600 transition">Cara Order</a>
+        <a href="#katalog-warna" class="hover:text-amber-600 transition">Katalog Warna</a>
         <a href="#galeri" class="hover:text-amber-600 transition">Galeri</a>
         <a href="#faq" class="hover:text-amber-600 transition">FAQ</a>
       </nav>
@@ -54,8 +53,8 @@
         <a id="el-wa-hero" href="#" target="_blank" class="inline-block bg-amber-600 hover:bg-amber-500 text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition shadow-lg hover:-translate-y-0.5">
           Konsultasi Gratis
         </a>
-        <a href="#galeri" class="inline-block border border-slate-600 hover:border-amber-400 text-slate-200 hover:text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition">
-          Lihat Portofolio
+        <a href="#katalog-warna" class="inline-block border border-slate-600 hover:border-amber-400 text-slate-200 hover:text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition">
+          Cek Katalog Warna
         </a>
       </div>
     </div>
@@ -94,34 +93,49 @@
     <div id="el-layanan" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Alur Pemesanan 4 Langkah -->
-  <section id="cara-order" class="bg-slate-50 border-y border-slate-200 py-20">
+  <!-- Katalog Warna Kain -->
+  <section id="katalog-warna" class="bg-slate-50 border-y border-slate-200 py-20">
     <div class="max-w-6xl mx-auto px-5">
-      <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Cara Pemesanan</p>
-        <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Mudah dalam 4 Langkah</h2>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-aos="fade-up">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Katalog Warna</p>
+          <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Pilihan Warna Bahan</h2>
+          <p class="mt-2 text-xs sm:text-sm text-slate-600">Klik kartu warna untuk menanyakan ketersediaan stok langsung via WhatsApp. Warna layar dapat sedikit berbeda dengan kain asli.</p>
+        </div>
+        <!-- Filter Bahan Otomatis -->
+        <div id="el-warna-filters" class="flex flex-wrap gap-2"></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="0">
-          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">01</div>
-          <h3 class="font-heading font-bold text-slate-900 mb-1.5">Konsultasi &amp; Desain</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Diskusikan kebutuhan produk, desain, dan jumlah pesanan melalui WhatsApp.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="100">
-          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">02</div>
-          <h3 class="font-heading font-bold text-slate-900 mb-1.5">Penawaran &amp; DP</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pilih bahan, konfirmasi estimasi harga &amp; waktu pengerjaan, lalu pembayaran DP.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="200">
-          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">03</div>
-          <h3 class="font-heading font-bold text-slate-900 mb-1.5">Proses Produksi</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pesanan dikerjakan oleh tim produksi dengan standar jahit, sablon, atau cetak rapi.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="300">
-          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">04</div>
-          <h3 class="font-heading font-bold text-slate-900 mb-1.5">QC &amp; Pengiriman</h3>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pengecekan kualitas akhir sebelum barang diambil di workshop atau dikirim ke alamat Anda.</p>
-        </div>
+
+      <div id="el-warna-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4" data-aos="fade-up"></div>
+    </div>
+  </section>
+
+  <!-- Alur Pemesanan 4 Langkah -->
+  <section id="cara-order" class="max-w-6xl mx-auto px-5 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Cara Pemesanan</p>
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Mudah dalam 4 Langkah</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="0">
+        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">01</div>
+        <h3 class="font-heading font-bold text-slate-900 mb-1.5">Konsultasi &amp; Desain</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Diskusikan kebutuhan produk, desain, dan jumlah pesanan melalui WhatsApp.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">02</div>
+        <h3 class="font-heading font-bold text-slate-900 mb-1.5">Penawaran &amp; DP</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pilih bahan, konfirmasi estimasi harga &amp; waktu pengerjaan, lalu pembayaran DP.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">03</div>
+        <h3 class="font-heading font-bold text-slate-900 mb-1.5">Proses Produksi</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pesanan dikerjakan oleh tim produksi dengan standar jahit, sablon, atau cetak rapi.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="300">
+        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">04</div>
+        <h3 class="font-heading font-bold text-slate-900 mb-1.5">QC &amp; Pengiriman</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pengecekan kualitas akhir sebelum barang diambil di workshop atau dikirim ke alamat Anda.</p>
       </div>
     </div>
   </section>
@@ -210,7 +224,7 @@
         </ul>
       </div>
     </div>
-    <div class="max-w-6xl mx-auto px-5 mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-5 mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
       <span>&copy; <span id="year"></span> Mascloth. All rights reserved.</span>
     </div>
   </footer>
@@ -226,6 +240,48 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    let siteData = null;
+    let activeBahan = 'Semua';
+
+    function renderKatalogWarna() {
+      if (!siteData) return;
+      const list = siteData.warna || [];
+      const bahanUnik = ['Semua', ...new Set(list.map(w => w.bahan).filter(Boolean))];
+
+      // Render tombol filter kategori bahan
+      document.getElementById('el-warna-filters').innerHTML = bahanUnik.map(b => {
+        const isActive = b === activeBahan;
+        return `<button onclick="setBahanFilter('${b}')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition ${
+          isActive ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-400'
+        }">${b}</button>`;
+      }).join('');
+
+      // Filter kartu warna
+      const filtered = activeBahan === 'Semua' ? list : list.filter(w => w.bahan === activeBahan);
+      document.getElementById('el-warna-grid').innerHTML = filtered.map(w => {
+        const pesanWA = `Halo ${siteData.brand}, apakah stok kain warna *${w.nama}* (${w.bahan}) tersedia?`;
+        const linkWA = `https://wa.me/${siteData.wa}?text=${encodeURIComponent(pesanWA)}`;
+        return `
+          <a href="${linkWA}" target="_blank"
+             class="group bg-white border border-slate-200 rounded-xl p-3.5 hover:border-amber-500 hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="w-full h-24 rounded-lg border border-black/10 shadow-inner mb-3 transition group-hover:scale-[1.02]" style="background-color: ${w.hex};"></div>
+              <h3 class="font-heading font-bold text-xs sm:text-sm text-slate-900 leading-snug">${w.nama}</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">${w.bahan}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              <span class="font-mono text-slate-400 uppercase">${w.hex}</span>
+              <span class="text-amber-600 font-semibold group-hover:underline">Cek Stok &rarr;</span>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    function setBahanFilter(bahan) {
+      activeBahan = bahan;
+      renderKatalogWarna();
+    }
+
     async function loadSite() {
       let data = null;
       try {
@@ -236,6 +292,7 @@
       const localDraft = localStorage.getItem('mascloth_cms_data');
       if (localDraft) data = JSON.parse(localDraft);
       if (!data) return;
+      siteData = data;
 
       const waLink = `https://wa.me/${data.wa}?text=${encodeURIComponent('Halo ' + data.brand + ', saya ingin konsultasi pemesanan.')}`;
       document.getElementById('el-brand').textContent = data.brand;
@@ -262,10 +319,12 @@
         .map(m => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">&#10003;</span><span>${m}</span></li>`).join('');
 
       document.getElementById('el-layanan').innerHTML = (data.layanan || [])
-        .map((l, i) => `<div class="border border-slate-200 rounded-xl p-7 hover:border-amber-500 hover:-translate-y-1 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
+        .map((l, i) => `<div class="border border-slate-200 rounded-xl p-7 hover:border-amber-50 hover:-translate-y-1 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
           <h3 class="font-heading text-base font-bold text-slate-900 mb-2">${l.nama}</h3>
           <p class="text-sm text-slate-600 leading-relaxed">${l.desk}</p>
         </div>`).join('');
+
+      renderKatalogWarna();
 
       document.getElementById('el-stats').innerHTML = (data.stats || [])
         .map(s => `<div><div class="font-heading text-3xl md:text-4xl font-extrabold text-amber-400">${s.value}</div>
