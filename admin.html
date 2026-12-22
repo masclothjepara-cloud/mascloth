@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — Mascloth CMS (Auto-Save GitHub)</title>
+  <title>Admin Panel — Mascloth CMS</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased pb-20">
@@ -36,11 +36,11 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
         <div>
           <label class="block text-[11px] text-slate-300 mb-1">Username GitHub</label>
-          <input id="gh-owner" placeholder="contoh: mascloth" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          <input id="gh-owner" autocomplete="off" placeholder="masclothjepara-cloud" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
         </div>
         <div>
           <label class="block text-[11px] text-slate-300 mb-1">Nama Repository</label>
-          <input id="gh-repo" placeholder="contoh: landing-page" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          <input id="gh-repo" autocomplete="off" placeholder="mascloth" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
         </div>
         <div>
           <label class="block text-[11px] text-slate-300 mb-1">Branch (biasanya main)</label>
@@ -48,7 +48,7 @@
         </div>
         <div>
           <label class="block text-[11px] text-slate-300 mb-1">Personal Access Token (PAT)</label>
-          <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxx" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+          <input id="gh-token" type="password" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx" class="w-full bg-slate-900 border border-slate-600 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -83,6 +83,16 @@
         <div><label class="block text-xs font-semibold mb-1">Visi</label><textarea id="f-visi" rows="2" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
         <div><label class="block text-xs font-semibold mb-1">Misi (1 baris = 1 poin)</label><textarea id="f-misi" rows="4" class="w-full border rounded px-3 py-2 text-sm"></textarea></div>
       </div>
+    </section>
+
+    <!-- Katalog Warna -->
+    <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h2 class="font-bold text-base">Katalog Warna Bahan</h2>
+        <button onclick="addWarna()" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded font-medium hover:bg-slate-700">+ Tambah Warna</button>
+      </div>
+      <p class="text-xs text-slate-500">Klik kotak warna di sebelah kiri untuk memilih warna kain atau ketik kode hex-nya. Kelompokkan berdasarkan jenis bahan (contoh: <code>Cotton Combed</code>, <code>Polo / Lacoste</code>, <code>PDH / Drill</code>).</p>
+      <div id="list-warna" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- Daftar Statistik -->
@@ -121,7 +131,7 @@
   </main>
 
   <script>
-    let state = { layanan: [], galeri: [], stats: [], misi: [] };
+    let state = { layanan: [], galeri: [], stats: [], misi: [], warna: [] };
 
     function showStatus(msg, type = 'info') {
       const box = document.getElementById('status-box');
@@ -164,6 +174,7 @@
           if (res.ok) state = await res.json();
         } catch (e) {}
       }
+      if (!state.warna) state.warna = [];
       fillForm();
     }
 
@@ -171,6 +182,7 @@
       ['brand','tagline','wa','waDisplay','instagram','alamat','heroLabel','heroTitle','heroDesc','tentangTitle','tentangP1','tentangP2','visi']
         .forEach(k => document.getElementById('f-' + k).value = state[k] || '');
       document.getElementById('f-misi').value = (state.misi || []).join('\n');
+      renderWarna();
       renderStats();
       renderLayanan();
       renderGaleri();
@@ -180,6 +192,22 @@
       ['brand','tagline','wa','waDisplay','instagram','alamat','heroLabel','heroTitle','heroDesc','tentangTitle','tentangP1','tentangP2','visi']
         .forEach(k => state[k] = document.getElementById('f-' + k).value.trim());
       state.misi = document.getElementById('f-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderWarna() {
+      const box = document.getElementById('list-warna');
+      box.innerHTML = (state.warna || []).map((item, i) => `
+        <div class="flex items-center gap-2 p-2.5 bg-slate-50 border rounded-lg">
+          <input type="color" value="${item.hex || '#171717'}" oninput="state.warna[${i}].hex=this.value;this.nextElementSibling.querySelector('.hex-lbl').textContent=this.value" class="w-10 h-10 rounded cursor-pointer border-0 bg-transparent shrink-0">
+          <div class="flex-1 space-y-1">
+            <input value="${item.nama}" oninput="state.warna[${i}].nama=this.value" placeholder="Nama Warna (misal: Hitam)" class="w-full border rounded px-2 py-1 text-xs font-semibold bg-white">
+            <div class="flex gap-1.5 items-center">
+              <input value="${item.bahan}" oninput="state.warna[${i}].bahan=this.value" placeholder="Bahan (Cotton Combed)" class="flex-1 border rounded px-2 py-1 text-[11px] bg-white">
+              <span class="hex-lbl text-[10px] font-mono text-slate-400 uppercase">${item.hex || '#171717'}</span>
+            </div>
+          </div>
+          <button onclick="state.warna.splice(${i},1);renderWarna()" class="text-xs text-red-600 font-bold px-1.5 hover:underline">&times;</button>
+        </div>`).join('');
     }
 
     function renderStats() {
@@ -247,11 +275,11 @@
       reader.readAsDataURL(file);
     }
 
+    function addWarna() { state.warna.push({ nama: '', bahan: 'Cotton Combed', hex: '#1e293b' }); renderWarna(); }
     function addStat() { state.stats.push({ value: '', label: '' }); renderStats(); }
     function addLayanan() { state.layanan.push({ nama: '', desk: '' }); renderLayanan(); }
     function addGaleri() { state.galeri.push({ judul: '', kategori: 'Apparel', img: '' }); renderGaleri(); }
 
-    // Encode UTF-8 ke Base64 dengan aman
     function utf8ToBase64(str) {
       return btoa(unescape(encodeURIComponent(str)));
     }
@@ -283,7 +311,6 @@
       };
 
       try {
-        // 1. Ambil SHA file data.json saat ini (jika sudah ada)
         let sha = undefined;
         const getRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
         if (getRes.ok) {
@@ -291,10 +318,9 @@
           sha = getData.sha;
         }
 
-        // 2. Commit perubahan data.json ke GitHub
         const content = utf8ToBase64(JSON.stringify(state, null, 2));
         const body = {
-          message: 'Update konten landing page via Mascloth CMS',
+          message: 'Update konten & katalog warna via Mascloth CMS',
           content,
           branch
         };
