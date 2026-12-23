@@ -87,18 +87,25 @@
 
     <!-- Katalog Warna Per Kain -->
     <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-        <div>
-          <h2 class="font-bold text-base">Katalog Warna Per Jenis Kain</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Pilih filter kain di bawah, lalu klik <b>+ Tambah Warna</b> untuk menambah warna pada kain tersebut.</p>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+        <h2 class="font-bold text-base">Katalog Warna Per Jenis Kain</h2>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="addWarna('Cotton Combed 24s')" class="text-[11px] bg-slate-900 text-white px-2.5 py-1.5 rounded font-medium hover:bg-slate-700">+ Combed 24s</button>
+          <button onclick="addWarna('Lacoste CVC Hexagon')" class="text-[11px] bg-slate-900 text-white px-2.5 py-1.5 rounded font-medium hover:bg-slate-700">+ Lacoste CVC</button>
+          <button onclick="addWarna('Nagata Drill')" class="text-[11px] bg-slate-900 text-white px-2.5 py-1.5 rounded font-medium hover:bg-slate-700">+ Nagata Drill</button>
+          <button onclick="addWarna('American Drill')" class="text-[11px] bg-slate-900 text-white px-2.5 py-1.5 rounded font-medium hover:bg-slate-700">+ American Drill</button>
         </div>
-        <button onclick="addWarna()" class="text-xs bg-slate-900 text-white px-3.5 py-2 rounded font-semibold hover:bg-slate-700">+ Tambah Warna</button>
       </div>
-
-      <!-- Filter Tab di Admin -->
-      <div id="admin-warna-tabs" class="flex flex-wrap gap-2"></div>
-
-      <!-- Daftar Warna -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">Filter Tampilan Admin:</span>
+        <select id="admin-filter-kain" onchange="renderWarna()" class="border rounded px-2.5 py-1 text-xs bg-white">
+          <option value="Semua">Semua Jenis Kain</option>
+          <option value="Cotton Combed 24s">Cotton Combed 24s</option>
+          <option value="Lacoste CVC Hexagon">Lacoste CVC Hexagon</option>
+          <option value="Nagata Drill">Nagata Drill</option>
+          <option value="American Drill">American Drill</option>
+        </select>
+      </div>
       <div id="list-warna" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
@@ -138,15 +145,8 @@
   </main>
 
   <script>
-    const KAIN_LIST = [
-      'Cotton Combed 24s',
-      'Lacoste CVC Hexagon',
-      'Nagata Drill',
-      'American Drill'
-    ];
-
     let state = { layanan: [], galeri: [], stats: [], misi: [], warna: [] };
-    let adminKainFilter = 'Cotton Combed 24s';
+    const JENIS_KAIN = ['Cotton Combed 24s', 'Lacoste CVC Hexagon', 'Nagata Drill', 'American Drill'];
 
     function showStatus(msg, type = 'info') {
       const box = document.getElementById('status-box');
@@ -204,4 +204,191 @@
     }
 
     function collectForm() {
-      ['brand','tagline','wa','waDisplay','instagram','alamat','heroLabel','heroTitle
+      ['brand','tagline','wa','waDisplay','instagram','alamat','heroLabel','heroTitle','heroDesc','tentangTitle','tentangP1','tentangP2','visi']
+        .forEach(k => state[k] = document.getElementById('f-' + k).value.trim());
+      state.misi = document.getElementById('f-misi').value.split('\n').map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderWarna() {
+      const filterKain = document.getElementById('admin-filter-kain').value;
+      const box = document.getElementById('list-warna');
+      box.innerHTML = (state.warna || []).map((item, i) => {
+        if (filterKain !== 'Semua' && item.bahan !== filterKain) return '';
+        const options = JENIS_KAIN.map(k => `<option value="${k}" ${item.bahan === k ? 'selected' : ''}>${k}</option>`).join('');
+        return `
+        <div class="flex items-center gap-2 p-2.5 bg-slate-50 border rounded-lg">
+          <input type="color" value="${item.hex || '#171717'}" oninput="state.warna[${i}].hex=this.value;this.nextElementSibling.querySelector('.hex-lbl').textContent=this.value" class="w-10 h-10 rounded cursor-pointer border-0 bg-transparent shrink-0">
+          <div class="flex-1 space-y-1">
+            <input value="${item.nama}" oninput="state.warna[${i}].nama=this.value" placeholder="Nama Warna (misal: Hitam Jet Black)" class="w-full border rounded px-2 py-1 text-xs font-semibold bg-white">
+            <div class="flex gap-1.5 items-center">
+              <select onchange="state.warna[${i}].bahan=this.value" class="flex-1 border rounded px-1.5 py-1 text-[11px] bg-white">
+                ${options}
+              </select>
+              <span class="hex-lbl text-[10px] font-mono text-slate-400 uppercase">${item.hex || '#171717'}</span>
+            </div>
+          </div>
+          <button onclick="state.warna.splice(${i},1);renderWarna()" class="text-xs text-red-600 font-bold px-1.5 hover:underline">&times;</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderStats() {
+      const box = document.getElementById('list-stats');
+      box.innerHTML = (state.stats || []).map((item, i) => `
+        <div class="flex gap-2 p-2.5 bg-slate-50 border rounded-lg items-center">
+          <input value="${item.value}" oninput="state.stats[${i}].value=this.value" placeholder="1.000+" class="w-24 border rounded px-2 py-1.5 text-sm font-bold bg-white">
+          <input value="${item.label}" oninput="state.stats[${i}].label=this.value" placeholder="Label" class="flex-1 border rounded px-2 py-1.5 text-xs bg-white">
+          <button onclick="state.stats.splice(${i},1);renderStats()" class="text-xs text-red-600 font-semibold px-1">&times;</button>
+        </div>`).join('');
+    }
+
+    function renderLayanan() {
+      const box = document.getElementById('list-layanan');
+      box.innerHTML = (state.layanan || []).map((item, i) => `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 p-3 bg-slate-50 border rounded-lg items-center">
+          <input value="${item.nama}" oninput="state.layanan[${i}].nama=this.value" placeholder="Nama Layanan" class="md:col-span-4 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <input value="${item.desk}" oninput="state.layanan[${i}].desk=this.value" placeholder="Deskripsi singkat" class="md:col-span-7 border rounded px-2.5 py-1.5 text-sm bg-white">
+          <button onclick="state.layanan.splice(${i},1);renderLayanan()" class="md:col-span-1 text-xs text-red-600 font-semibold hover:underline">Hapus</button>
+        </div>`).join('');
+    }
+
+    function renderGaleri() {
+      const box = document.getElementById('list-galeri');
+      box.innerHTML = (state.galeri || []).map((item, i) => `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-3 bg-slate-50 border rounded-lg items-center">
+          <div class="md:col-span-2">
+            <div class="aspect-square bg-slate-200 rounded overflow-hidden flex items-center justify-center border">
+              ${item.img ? `<img src="${item.img}" class="w-full h-full object-cover">` : `<span class="text-[10px] text-slate-400">No Img</span>`}
+            </div>
+          </div>
+          <div class="md:col-span-4 space-y-2">
+            <input value="${item.judul}" oninput="state.galeri[${i}].judul=this.value" placeholder="Judul Foto" class="w-full border rounded px-2.5 py-1.5 text-sm bg-white">
+            <input value="${item.kategori}" oninput="state.galeri[${i}].kategori=this.value" placeholder="Kategori (Apparel/Percetakan)" class="w-full border rounded px-2.5 py-1.5 text-xs bg-white">
+          </div>
+          <div class="md:col-span-5">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Upload Foto (PNG / JPG)</label>
+            <input type="file" accept="image/png, image/jpeg, image/webp" onchange="uploadFoto(event, ${i})" class="block w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-700 cursor-pointer">
+          </div>
+          <div class="md:col-span-1 text-right">
+            <button onclick="state.galeri.splice(${i},1);renderGaleri()" class="text-xs text-red-600 font-semibold hover:underline">Hapus</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function uploadFoto(event, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 800;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          state.galeri[index].img = canvas.toDataURL('image/jpeg', 0.8);
+          renderGaleri();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addWarna(kain) {
+      state.warna.push({ nama: '', bahan: kain || 'Cotton Combed 24s', hex: '#1e293b' });
+      document.getElementById('admin-filter-kain').value = 'Semua';
+      renderWarna();
+    }
+    function addStat() { state.stats.push({ value: '', label: '' }); renderStats(); }
+    function addLayanan() { state.layanan.push({ nama: '', desk: '' }); renderLayanan(); }
+    function addGaleri() { state.galeri.push({ judul: '', kategori: 'Apparel', img: '' }); renderGaleri(); }
+
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function saveToGitHub() {
+      collectForm();
+      localStorage.setItem('mascloth_cms_data', JSON.stringify(state));
+
+      const owner = document.getElementById('gh-owner').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const token = document.getElementById('gh-token').value.trim();
+
+      if (!owner || !repo || !token) {
+        showStatus('Isi Username GitHub, Nama Repository, dan Personal Access Token terlebih dahulu di kotak Koneksi GitHub.', 'error');
+        return;
+      }
+      saveGHConfig();
+
+      const btn = document.getElementById('btn-save');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data.json`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          sha = getData.sha;
+        }
+
+        const content = utf8ToBase64(JSON.stringify(state, null, 2));
+        const body = {
+          message: 'Update katalog warna per jenis kain via Mascloth CMS',
+          content,
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const err = await putRes.json();
+          throw new Error(err.message || 'Gagal menyimpan ke GitHub');
+        }
+
+        showStatus('Berhasil disimpan ke GitHub! Tampilan web utama akan otomatis diperbarui dalam 1–2 menit.', 'success');
+      } catch (e) {
+        showStatus('Error: ' + e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan ke GitHub';
+      }
+    }
+
+    function downloadJSON() {
+      collectForm();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.json';
+      a.click();
+    }
+
+    function resetDraft() {
+      if (confirm('Hapus pratinjau lokal dan muat ulang data terbaru dari data.json?')) {
+        localStorage.removeItem('mascloth_cms_data');
+        location.reload();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
