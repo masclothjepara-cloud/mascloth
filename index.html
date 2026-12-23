@@ -39,23 +39,15 @@
     </div>
   </header>
 
-  <!-- Hero Section dengan Background Kolase 3 Foto -->
-  <section id="beranda" class="relative min-h-[82vh] flex items-center justify-center bg-slate-900 text-white overflow-hidden">
-    <!-- Grid 3 Foto Background (Jahit, Bordir, Sablon) -->
-    <div class="absolute inset-0 grid grid-cols-1 md:grid-cols-3">
-      <div class="relative overflow-hidden">
-        <img src="img/jahit.jpg" alt="Proses Jahit" class="w-full h-full object-cover opacity-50 scale-105" />
-      </div>
-      <div class="relative overflow-hidden hidden md:block">
-        <img src="img/bordir.jpg" alt="Proses Bordir" class="w-full h-full object-cover opacity-50 scale-105" />
-      </div>
-      <div class="relative overflow-hidden hidden md:block">
-        <img src="img/sablon.jpg" alt="Proses Sablon" class="w-full h-full object-cover opacity-50 scale-105" />
-      </div>
+<!-- Hero Section dengan 1 Foto Kolase Background -->
+  <section id="beranda" class="relative min-h-[82vh] flex items-center justify-center bg-slate-950 text-white overflow-hidden">
+    <!-- Foto Kolase Gabungan (Jahit, Bordir, Sablon) -->
+    <div class="absolute inset-0">
+      <img src="hero-bg.jpg" alt="Proses Produksi Mascloth" class="w-full h-full object-cover opacity-35 scale-105" />
+      <!-- Lapisan Gelap Gradasi Navy agar teks tajam dan kontras -->
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/75 to-slate-950/90"></div>
     </div>
-
-    <!-- Lapisan Overlay Navy agar teks tetap tajam & mudah dibaca -->
-    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-900/75 to-slate-950/90"></div>
+    
     <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-600/15 rounded-full blur-3xl"></div>
     <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl"></div>
 
@@ -68,7 +60,7 @@
         <a id="el-wa-hero" href="#" target="_blank" class="inline-block bg-amber-600 hover:bg-amber-500 text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition shadow-lg hover:-translate-y-0.5">
           Konsultasi Gratis
         </a>
-        <a href="#katalog-warna" class="inline-block border border-slate-400/60 hover:border-amber-400 text-slate-100 hover:text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition bg-slate-900/40 backdrop-blur-sm">
+        <a href="#katalog-warna" class="inline-block border border-slate-500 hover:border-amber-400 text-slate-100 hover:text-white font-heading text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-lg transition bg-slate-950/50 backdrop-blur-sm">
           Cek Katalog Warna
         </a>
       </div>
