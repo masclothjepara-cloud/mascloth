@@ -120,32 +120,94 @@
     </div>
   </section>
 
-  <!-- Alur Pemesanan 4 Langkah -->
+  <!-- Timeline / Progress Bar Produksi -->
   <section id="cara-order" class="max-w-6xl mx-auto px-5 py-20">
     <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Cara Pemesanan</p>
-      <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Mudah dalam 4 Langkah</h2>
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Timeline Produksi</p>
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Estimasi Alur Pengerjaan</h2>
+      <p class="mt-2 text-xs sm:text-sm text-slate-600">Gambaran umum tahapan pesanan Anda dari awal hingga siap dikirim. Durasi dapat berubah sesuai jumlah dan antrean produksi.</p>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="0">
-        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">01</div>
-        <h3 class="font-heading font-bold text-slate-900 mb-1.5">Konsultasi &amp; Desain</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Diskusikan kebutuhan produk, desain, dan jumlah pesanan melalui WhatsApp.</p>
+
+    <!-- Container Timeline -->
+    <div class="relative">
+      <!-- Garis Progress Bar (Desktop: Horizontal) -->
+      <div class="hidden lg:block absolute top-7 left-[10%] right-[10%] h-1 bg-slate-200 rounded-full overflow-hidden">
+        <div class="h-full w-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-500 rounded-full"></div>
       </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="100">
-        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">02</div>
-        <h3 class="font-heading font-bold text-slate-900 mb-1.5">Penawaran &amp; DP</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pilih bahan, konfirmasi estimasi harga &amp; waktu pengerjaan, lalu pembayaran DP.</p>
+
+      <!-- Garis Progress Bar (Mobile & Tablet: Vertikal) -->
+      <div class="lg:hidden absolute top-6 bottom-6 left-7 w-1 bg-slate-200 rounded-full overflow-hidden">
+        <div class="w-full h-full bg-gradient-to-b from-amber-500 via-amber-400 to-emerald-500 rounded-full"></div>
       </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="200">
-        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">03</div>
-        <h3 class="font-heading font-bold text-slate-900 mb-1.5">Proses Produksi</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pesanan dikerjakan oleh tim produksi dengan standar jahit, sablon, atau cetak rapi.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-4 relative z-10">
+        <!-- Tahap 1 -->
+        <div class="flex lg:flex-col items-start lg:items-center lg:text-center gap-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="w-14 h-14 rounded-full bg-amber-600 text-white font-heading font-extrabold text-sm flex items-center justify-center shadow-md ring-4 ring-white shrink-0">
+            01
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 w-full shadow-sm hover:border-amber-500 transition">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2.5 py-0.5 rounded-full mb-2">1–2 Hari</span>
+            <h3 class="font-heading font-bold text-sm text-slate-900 mb-1">Konsultasi &amp; Desain</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Fix desain, mockup, jenis kain, daftar ukuran, dan pembayaran DP.</p>
+          </div>
+        </div>
+
+        <!-- Tahap 2 -->
+        <div class="flex lg:flex-col items-start lg:items-center lg:text-center gap-4" data-aos="fade-up" data-aos-delay="80">
+          <div class="w-14 h-14 rounded-full bg-slate-900 text-amber-400 font-heading font-extrabold text-sm flex items-center justify-center shadow-md ring-4 ring-white shrink-0">
+            02
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 w-full shadow-sm hover:border-amber-500 transition">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full mb-2">1–3 Hari</span>
+            <h3 class="font-heading font-bold text-sm text-slate-900 mb-1">Potong Pola</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Persiapan bahan kain dan pemotongan sesuai rincian ukuran pesanan.</p>
+          </div>
+        </div>
+
+        <!-- Tahap 3 -->
+        <div class="flex lg:flex-col items-start lg:items-center lg:text-center gap-4" data-aos="fade-up" data-aos-delay="160">
+          <div class="w-14 h-14 rounded-full bg-slate-900 text-amber-400 font-heading font-extrabold text-sm flex items-center justify-center shadow-md ring-4 ring-white shrink-0">
+            03
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 w-full shadow-sm hover:border-amber-500 transition">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full mb-2">2–5 Hari</span>
+            <h3 class="font-heading font-bold text-sm text-slate-900 mb-1">Sablon / Bordir</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Pengerjaan sablon plastisol/DTF, cetak sublim, atau bordir komputer.</p>
+          </div>
+        </div>
+
+        <!-- Tahap 4 -->
+        <div class="flex lg:flex-col items-start lg:items-center lg:text-center gap-4" data-aos="fade-up" data-aos-delay="240">
+          <div class="w-14 h-14 rounded-full bg-slate-900 text-amber-400 font-heading font-extrabold text-sm flex items-center justify-center shadow-md ring-4 ring-white shrink-0">
+            04
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 w-full shadow-sm hover:border-amber-500 transition">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full mb-2">3–7 Hari</span>
+            <h3 class="font-heading font-bold text-sm text-slate-900 mb-1">Jahit &amp; Obras</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Perakitan potongan kain menjadi produk jadi dengan jahitan rapi dan kuat.</p>
+          </div>
+        </div>
+
+        <!-- Tahap 5 -->
+        <div class="flex lg:flex-col items-start lg:items-center lg:text-center gap-4" data-aos="fade-up" data-aos-delay="320">
+          <div class="w-14 h-14 rounded-full bg-emerald-600 text-white font-heading font-extrabold text-sm flex items-center justify-center shadow-md ring-4 ring-white shrink-0">
+            &#10003;
+          </div>
+          <div class="bg-white border border-emerald-200 rounded-xl p-4 w-full shadow-sm hover:border-emerald-500 transition">
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full mb-2">1–2 Hari</span>
+            <h3 class="font-heading font-bold text-sm text-slate-900 mb-1">QC &amp; Pengiriman</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Pengecekan kualitas akhir, packing rapi, ambil di workshop atau kirim ekspedisi.</p>
+          </div>
+        </div>
       </div>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 hover:-translate-y-1 transition shadow-sm" data-aos="fade-up" data-aos-delay="300">
-        <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-600 font-heading font-extrabold flex items-center justify-center mb-4">04</div>
-        <h3 class="font-heading font-bold text-slate-900 mb-1.5">QC &amp; Pengiriman</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pengecekan kualitas akhir sebelum barang diambil di workshop atau dikirim ke alamat Anda.</p>
+    </div>
+
+    <!-- Total Estimasi -->
+    <div class="mt-10 text-center" data-aos="fade-up">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-900 text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-sm">
+        <span class="text-amber-400 font-bold">Total Estimasi Pengerjaan:</span>
+        <span>± 7–14 hari kerja (menyesuaikan jumlah &amp; jenis produk)</span>
       </div>
     </div>
   </section>
