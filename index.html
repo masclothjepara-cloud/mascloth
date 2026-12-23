@@ -93,19 +93,22 @@
     <div id="el-layanan" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
   </section>
 
-  <!-- Katalog Warna Kain -->
+  <!-- Katalog Warna Per Jenis Kain -->
   <section id="katalog-warna" class="bg-slate-50 border-y border-slate-200 py-20">
     <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-aos="fade-up">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Katalog Warna</p>
-          <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Pilihan Warna Bahan</h2>
-          <p class="mt-2 text-xs sm:text-sm text-slate-600">Klik kartu warna untuk menanyakan ketersediaan stok langsung via WhatsApp. Warna layar dapat sedikit berbeda dengan kain asli.</p>
-        </div>
-        <!-- Filter Bahan Otomatis -->
-        <div id="el-warna-filters" class="flex flex-wrap gap-2"></div>
+      <div class="mb-8" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 mb-2">— Katalog Warna</p>
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-slate-900">Pilihan Warna Berdasarkan Jenis Kain</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-600">Pilih jenis kain di bawah ini untuk melihat katalog warna. Klik kartu warna untuk mengecek ketersediaan stok via WhatsApp.</p>
       </div>
 
+      <!-- Tab Pilihan 4 Kain -->
+      <div id="el-warna-filters" class="flex flex-wrap gap-2.5 mb-6" data-aos="fade-up"></div>
+
+      <!-- Info Singkat Kain Aktif -->
+      <div id="el-kain-info" class="bg-white border border-slate-200 rounded-xl p-4 mb-6 text-xs sm:text-sm text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2"></div>
+
+      <!-- Grid Warna -->
       <div id="el-warna-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4" data-aos="fade-up"></div>
     </div>
   </section>
@@ -240,26 +243,63 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    const KAIN_LIST = [
+      'Cotton Combed 24s',
+      'Lacoste CVC Hexagon',
+      'Nagata Drill',
+      'American Drill'
+    ];
+
+    const KAIN_DESC = {
+      'Cotton Combed 24s': '100% serat katun alami dengan ketebalan sedang (pas, tidak menerawang), lembut, adem, dan menyerap keringat. Cocok untuk kaos komunitas, event, maupun distro.',
+      'Lacoste CVC Hexagon': 'Kain rajut berpori segi enam (hexagon) perpaduan katun & polyester yang rapi, tidak mudah melar, dan nyaman. Standar utama pembuatan kaos polo berkerah.',
+      'Nagata Drill': 'Kain drill premium dengan serat lembut, adem dipakai di lapangan, warna tahan lama, dan jatuhnya rapi. Pilihan favorit untuk seragam PDH/PDL instansi dan kampus.',
+      'American Drill': 'Kain drill dengan tekstur serat diagonal yang kokoh, tebal, dan awet untuk pemakaian intensif. Ideal untuk seragam kerja PDH/PDL, rompi, dan seragam lapangan.'
+    };
+
     let siteData = null;
-    let activeBahan = 'Semua';
+    let activeBahan = 'Cotton Combed 24s';
 
     function renderKatalogWarna() {
       if (!siteData) return;
       const list = siteData.warna || [];
-      const bahanUnik = ['Semua', ...new Set(list.map(w => w.bahan).filter(Boolean))];
 
-      // Render tombol filter kategori bahan
-      document.getElementById('el-warna-filters').innerHTML = bahanUnik.map(b => {
+      // Tab 4 Jenis Kain
+      document.getElementById('el-warna-filters').innerHTML = KAIN_LIST.map(b => {
+        const count = list.filter(w => w.bahan === b).length;
         const isActive = b === activeBahan;
-        return `<button onclick="setBahanFilter('${b}')" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition ${
-          isActive ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-400'
-        }">${b}</button>`;
+        return `<button onclick="setBahanFilter('${b}')" class="text-xs sm:text-sm font-heading font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2 ${
+          isActive
+            ? 'bg-slate-900 text-white shadow-md'
+            : 'bg-white text-slate-700 border border-slate-200 hover:border-amber-500'
+        }">
+          <span>${b}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full ${isActive ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 text-slate-500'}">${count}</span>
+        </button>`;
       }).join('');
 
-      // Filter kartu warna
-      const filtered = activeBahan === 'Semua' ? list : list.filter(w => w.bahan === activeBahan);
-      document.getElementById('el-warna-grid').innerHTML = filtered.map(w => {
-        const pesanWA = `Halo ${siteData.brand}, apakah stok kain warna *${w.nama}* (${w.bahan}) tersedia?`;
+      // Box keterangan kain yang dipilih
+      document.getElementById('el-kain-info').innerHTML = `
+        <div>
+          <strong class="text-slate-900 font-heading">${activeBahan}:</strong>
+          <span>${KAIN_DESC[activeBahan] || ''}</span>
+        </div>
+        <span class="text-[11px] text-slate-400 shrink-0">*Tampilan warna layar ±90% mendekati kain asli</span>
+      `;
+
+      // Daftar warna untuk kain yang dipilih
+      const filtered = list.filter(w => w.bahan === activeBahan);
+      const grid = document.getElementById('el-warna-grid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-xs sm:text-sm text-slate-400 bg-white border border-dashed border-slate-300 rounded-xl">
+          Belum ada data warna untuk kain <strong>${activeBahan}</strong>. Silakan tambahkan melalui Panel Admin.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(w => {
+        const pesanWA = `Halo ${siteData.brand}, apakah stok kain *${w.bahan}* warna *${w.nama}* tersedia?`;
         const linkWA = `https://wa.me/${siteData.wa}?text=${encodeURIComponent(pesanWA)}`;
         return `
           <a href="${linkWA}" target="_blank"
@@ -319,7 +359,7 @@
         .map(m => `<li class="flex items-start gap-2"><span class="text-amber-600 font-bold">&#10003;</span><span>${m}</span></li>`).join('');
 
       document.getElementById('el-layanan').innerHTML = (data.layanan || [])
-        .map((l, i) => `<div class="border border-slate-200 rounded-xl p-7 hover:border-amber-50 hover:-translate-y-1 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
+        .map((l, i) => `<div class="border border-slate-200 rounded-xl p-7 hover:border-amber-500 hover:-translate-y-1 hover:shadow-md transition" data-aos="fade-up" data-aos-delay="${(i % 3) * 80}">
           <h3 class="font-heading text-base font-bold text-slate-900 mb-2">${l.nama}</h3>
           <p class="text-sm text-slate-600 leading-relaxed">${l.desk}</p>
         </div>`).join('');
