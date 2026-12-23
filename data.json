@@ -33,16 +33,29 @@
     { "nama": "Sertifikat & Suvenir", "desk": "Pencetakan sertifikat seminar, perlombaan, dan aneka suvenir acara siap pakai." }
   ],
   "warna": [
-    { "nama": "Hitam Jet Black", "bahan": "Cotton Combed", "hex": "#171717" },
-    { "nama": "Putih Netral", "bahan": "Cotton Combed", "hex": "#F8FAFC" },
-    { "nama": "Navy Dongker", "bahan": "Cotton Combed", "hex": "#1E293B" },
-    { "nama": "Maroon", "bahan": "Cotton Combed", "hex": "#7F1D1D" },
-    { "nama": "Hijau Botol", "bahan": "Cotton Combed", "hex": "#14532D" },
-    { "nama": "Mustard", "bahan": "Cotton Combed", "hex": "#D97706" },
-    { "nama": "Abu Misty", "bahan": "Polo / Lacoste", "hex": "#94A3B8" },
-    { "nama": "Biru Benhur", "bahan": "Polo / Lacoste", "hex": "#1D4ED8" },
-    { "nama": "Khaki / Cream", "bahan": "PDH / Drill", "hex": "#D6C7B2" },
-    { "nama": "Hijau Army", "bahan": "PDH / Drill", "hex": "#3F4E3C" }
+    { "nama": "Hitam Jet Black", "bahan": "Cotton Combed 24s", "hex": "#171717" },
+    { "nama": "Putih Netral", "bahan": "Cotton Combed 24s", "hex": "#F8FAFC" },
+    { "nama": "Navy Dongker", "bahan": "Cotton Combed 24s", "hex": "#1E293B" },
+    { "nama": "Maroon", "bahan": "Cotton Combed 24s", "hex": "#7F1D1D" },
+    { "nama": "Hijau Botol", "bahan": "Cotton Combed 24s", "hex": "#14532D" },
+    { "nama": "Mustard", "bahan": "Cotton Combed 24s", "hex": "#D97706" },
+
+    { "nama": "Hitam", "bahan": "Lacoste CVC Hexagon", "hex": "#1C1917" },
+    { "nama": "Putih", "bahan": "Lacoste CVC Hexagon", "hex": "#FFFFFF" },
+    { "nama": "Abu Misty", "bahan": "Lacoste CVC Hexagon", "hex": "#94A3B8" },
+    { "nama": "Biru Benhur", "bahan": "Lacoste CVC Hexagon", "hex": "#1D4ED8" },
+    { "nama": "Merah Cabe", "bahan": "Lacoste CVC Hexagon", "hex": "#DC2626" },
+
+    { "nama": "Khaki / Cream", "bahan": "Nagata Drill", "hex": "#D6C7B2" },
+    { "nama": "Hijau Army", "bahan": "Nagata Drill", "hex": "#3F4E3C" },
+    { "nama": "Navy Gelap", "bahan": "Nagata Drill", "hex": "#0F172A" },
+    { "nama": "Abu Tua", "bahan": "Nagata Drill", "hex": "#475569" },
+
+    { "nama": "Hitam", "bahan": "American Drill", "hex": "#18181B" },
+    { "nama": "Putih", "bahan": "American Drill", "hex": "#F4F4F5" },
+    { "nama": "Biru Dongker", "bahan": "American Drill", "hex": "#1E3A8A" },
+    { "nama": "Cokelat Pramuka", "bahan": "American Drill", "hex": "#5C4033" },
+    { "nama": "Merah Maroon", "bahan": "American Drill", "hex": "#881337" }
   ],
   "galeri": [
     { "judul": "Contoh Kaos & Polo", "kategori": "Apparel", "img": "" },
