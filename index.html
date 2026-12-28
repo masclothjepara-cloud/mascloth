@@ -1674,4 +1674,243 @@
 
       document.getElementById('edit-res-hpp-total').textContent = fmtRp(total);
       document.getElementById('edit-res-hpp-unit').textContent = fmtRp(unit);
-      document.getElement
+      document.getElementById('edit-res-hpp-sell').textContent = fmtRp(sell);
+      document.getElementById('edit-res-hpp-profit').textContent = fmtRp(profit);
+      return { qty, material, print, labor, overhead, total, unit, sell, margin };
+    }
+
+    function openEditHPPModal(id) {
+      const h = hppList.find(x => x.id === id);
+      if (!h) return;
+      document.getElementById('edit-hpp-id').value = h.id;
+      document.getElementById('edit-hpp-name').value = h.name || '';
+      document.getElementById('edit-hpp-qty').value = h.qty || 1;
+      document.getElementById('edit-hpp-material').value = h.material ?? 0;
+      document.getElementById('edit-hpp-print').value = h.print ?? 0;
+      document.getElementById('edit-hpp-labor').value = h.labor ?? 0;
+      document.getElementById('edit-hpp-overhead').value = h.overhead ?? 0;
+      document.getElementById('edit-hpp-margin').value = h.margin ?? 0;
+      calcEditHPP();
+      document.getElementById('hpp-modal').classList.remove('hidden');
+    }
+
+    function closeHPPModal() {
+      document.getElementById('hpp-modal').classList.add('hidden');
+    }
+
+    document.getElementById('hpp-edit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-hpp-id').value;
+      const idx = hppList.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const c = calcEditHPP();
+      hppList[idx] = {
+        id, name: document.getElementById('edit-hpp-name').value.trim(),
+        qty: c.qty, material: c.material, print: c.print, labor: c.labor,
+        overhead: c.overhead, total: c.total, unit: c.unit, sell: c.sell, margin: c.margin
+      };
+      saveData();
+      renderHPP();
+      closeHPPModal();
+      showToast('Data HPP diperbarui!');
+    });
+
+    document.getElementById('hpp-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'hpp-modal') closeHPPModal();
+    });
+
+    function deleteHPP(id) {
+      if (!confirm('Hapus riwayat HPP ini?')) return;
+      hppList = hppList.filter(x => x.id !== id);
+      saveData();
+      renderHPP();
+      showToast('Riwayat HPP dihapus.', 'info');
+    }
+
+    function renderHPP() {
+      const tbody = document.getElementById('hpp-tbody');
+      tbody.innerHTML = hppList.length ? hppList.map(h => `
+        <tr class="hover:bg-[#faf8f5] transition">
+          <td class="p-2.5 font-semibold text-stone-800">${h.name}<div class="text-[11px] font-normal text-stone-400">Margin ${h.margin}%</div></td>
+          <td class="p-2.5">${h.qty}</td>
+          <td class="p-2.5">${fmtRp(h.unit)}</td>
+          <td class="p-2.5 text-teal-700 font-bold">${fmtRp(h.sell)}</td>
+          <td class="p-2.5 text-right whitespace-nowrap space-x-2">
+            <button onclick="openEditHPPModal('${h.id}')" class="text-teal-700 text-xs font-semibold hover:underline">Edit</button>
+            <button onclick="deleteHPP('${h.id}')" class="text-rose-600 text-xs font-semibold hover:underline">Hapus</button>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-stone-400 text-sm">Belum ada riwayat HPP.</td></tr>`;
+    }
+
+    // --- KEUANGAN ---
+    document.getElementById('finance-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      finances.unshift({
+        id: Date.now().toString(),
+        date: document.getElementById('fin-date').value,
+        type: document.getElementById('fin-type').value,
+        category: document.getElementById('fin-category').value.trim(),
+        note: document.getElementById('fin-note').value.trim(),
+        amount: Number(document.getElementById('fin-amount').value)
+      });
+      saveData();
+      document.getElementById('finance-form').reset();
+      document.getElementById('fin-date').value = todayISO();
+      renderAll();
+      showToast('Transaksi kas ditambahkan!');
+    });
+
+    function deleteFinance(id) {
+      if (!confirm('Hapus transaksi ini?')) return;
+      finances = finances.filter(x => x.id !== id);
+      saveData();
+      renderAll();
+      showToast('Transaksi dihapus.', 'info');
+    }
+
+    function renderFinance() {
+      const month = document.getElementById('fin-filter-month').value;
+      const filtered = month ? finances.filter(f => f.date.startsWith(month)) : finances;
+      let totalIn = 0, totalOut = 0;
+      filtered.forEach(f => {
+        if (f.type === 'Pemasukan') totalIn += f.amount;
+        else totalOut += f.amount;
+      });
+      document.getElementById('fin-total-in').textContent = fmtRp(totalIn);
+      document.getElementById('fin-total-out').textContent = fmtRp(totalOut);
+      document.getElementById('fin-total-net').textContent = fmtRp(totalIn - totalOut);
+
+      const tbody = document.getElementById('finance-tbody');
+      tbody.innerHTML = filtered.length ? filtered.map(f => `
+        <tr class="hover:bg-[#faf8f5] transition">
+          <td class="p-3 whitespace-nowrap text-stone-600">${f.date}</td>
+          <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${f.type === 'Pemasukan' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}">${f.type}</span></td>
+          <td class="p-3 font-semibold text-stone-800">${f.category}</td>
+          <td class="p-3 text-stone-500">${f.note || '-'}</td>
+          <td class="p-3 font-bold whitespace-nowrap ${f.type === 'Pemasukan' ? 'text-emerald-600' : 'text-rose-600'}">${fmtRp(f.amount)}</td>
+          <td class="p-3 text-right"><button onclick="deleteFinance('${f.id}')" class="text-rose-600 hover:underline text-xs font-semibold">Hapus</button></td>
+        </tr>`).join('') : `<tr><td colspan="6" class="p-6 text-center text-stone-400 text-sm">Belum ada transaksi.</td></tr>`;
+    }
+
+    function exportFinanceCSV() {
+      const rows = [['Tanggal', 'Jenis', 'Kategori', 'Keterangan', 'Nominal']];
+      finances.forEach(f => rows.push([f.date, f.type, f.category, `"${(f.note || '').replace(/"/g, '""')}"`, f.amount]));
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `laporan-keuangan-${todayISO()}.csv`;
+      a.click();
+      showToast('Laporan CSV diunduh!');
+    }
+
+    // --- DASHBOARD ---
+    function renderDashboard() {
+      const omzet = orders.reduce((s, o) => s + (o.total || 0), 0);
+      const unpaid = orders.reduce((s, o) => s + Math.max(0, (o.total || 0) - (o.paid || 0)), 0);
+      const totalIn = finances.filter(f => f.type === 'Pemasukan').reduce((s, f) => s + f.amount, 0);
+      const totalOut = finances.filter(f => f.type === 'Pengeluaran').reduce((s, f) => s + f.amount, 0);
+
+      document.getElementById('dash-omzet').textContent = fmtRp(omzet);
+      document.getElementById('dash-order-count').textContent = `${orders.length} order tercatat`;
+      document.getElementById('dash-income').textContent = fmtRp(totalIn);
+      document.getElementById('dash-expense').textContent = fmtRp(totalOut);
+      document.getElementById('dash-balance').textContent = fmtRp(totalIn - totalOut);
+      document.getElementById('dash-unpaid-note').textContent = `Sisa tagihan pelanggan: ${fmtRp(unpaid)}`;
+
+      const statuses = ['Antrean', 'Proses Produksi', 'Finishing', 'Selesai', 'Diambil'];
+      document.getElementById('dash-status-pills').innerHTML = statuses.map(st => {
+        const cnt = orders.filter(o => o.status === st).length;
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#e8e0d4] text-stone-700 font-medium">${st}: <strong class="text-teal-700">${cnt}</strong></span>`;
+      }).join('');
+
+      const recent = orders.slice(0, 5);
+      document.getElementById('dash-recent-orders').innerHTML = recent.length ? recent.map(o => `
+        <tr class="hover:bg-[#faf8f5] transition">
+          <td class="p-3 font-semibold text-stone-800">${o.invoice}</td>
+          <td class="p-3">${o.customer}</td>
+          <td class="p-3">${o.category} <span class="text-stone-400">(${o.qty}x)</span></td>
+          <td class="p-3 font-semibold">${fmtRp(o.total)}</td>
+          <td class="p-3">${getStatusBadge(o.status)}</td>
+        </tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-stone-400 text-sm">Belum ada order.</td></tr>`;
+    }
+
+    // --- BACKUP ---
+    function exportAllJSON() {
+      const payload = { orders, hppList, finances, brand, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `backup-order-hpp-${todayISO()}.json`;
+      a.click();
+      showToast('Backup JSON berhasil diunduh!');
+    }
+
+    function importAllJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.orders) orders = data.orders;
+          if (data.hppList) hppList = data.hppList;
+          if (data.finances) finances = data.finances;
+          if (data.brand) brand = data.brand;
+          saveData();
+          loadBrandForm();
+          renderAll();
+          showToast('Data berhasil di-restore!');
+        } catch {
+          showToast('File JSON tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (!confirm('Yakin hapus SEMUA data order, HPP, dan keuangan?')) return;
+      orders = []; hppList = []; finances = [];
+      saveData();
+      renderAll();
+      showToast('Semua data telah dikosongkan.', 'info');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderOrders();
+      renderHPP();
+      renderFinance();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    // Init
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('order-date').value = todayISO();
+    document.getElementById('fin-date').value = todayISO();
+    loadBrandForm();
+    loadSheetsConfig();
+    calcOrderTotal();
+    calcHPP();
+    renderAll();
+
+    // Auto-Pull otomatis saat aplikasi dibuka
+    if (sheetsConfig.url && sheetsConfig.autoSync) {
+      pullFromSheets(true);
+    }
+
+    // Auto-Pull otomatis saat kembali ke tab/aplikasi
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && sheetsConfig.url && sheetsConfig.autoSync) {
+        pullFromSheets(true);
+      }
+    });
+
+    // Register Service Worker untuk PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
