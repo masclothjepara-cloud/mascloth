@@ -524,7 +524,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl md:text-2xl font-extrabold text-stone-800 tracking-tight">Laporan Keuangan & Buku Kas</h2>
-          <p class="text-xs text-stone-500 mt-0.5">Catat arus kas masuk/keluar dan ekspor laporan bulanan</p>
+          <p class="text-xs text-stone-500 mt-0.5">Catat arus kas masuk/keluar — uang masuk dapat ditautkan langsung ke Invoice agar sisa tagihan otomatis berkurang</p>
         </div>
         <div class="flex gap-2">
           <input type="month" id="fin-filter-month" onchange="renderFinance()" class="warm-input rounded-xl px-3 py-1.5 text-sm" />
@@ -541,7 +541,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1.5">Jenis</label>
-          <select id="fin-type" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm font-medium">
+          <select id="fin-type" onchange="toggleFinOrderLink()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm font-medium">
             <option value="Pemasukan">Pemasukan</option>
             <option value="Pengeluaran">Pengeluaran</option>
           </select>
@@ -557,7 +557,14 @@
         <div class="flex items-end">
           <button type="submit" class="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold py-2 rounded-xl text-sm shadow-sm transition">Tambah Transaksi</button>
         </div>
-        <div class="md:col-span-5">
+        <div class="md:col-span-2" id="fin-order-wrap">
+          <label class="block text-xs font-semibold text-stone-600 mb-1.5">Tautkan ke Invoice (Opsional)</label>
+          <select id="fin-order-id" onchange="onFinOrderSelect()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm">
+            <option value="">-- Bukan pembayaran invoice --</option>
+          </select>
+        </div>
+        <div class="md:col-span-3" id="fin-note-wrap">
+          <label class="block text-xs font-semibold text-stone-600 mb-1.5">Keterangan</label>
           <input type="text" id="fin-note" placeholder="Keterangan tambahan (opsional)" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
         </div>
       </form>
@@ -1217,7 +1224,8 @@
           type: 'Pemasukan',
           category: 'Pembayaran Order',
           note: `${data.invoice} - ${data.customer} (${data.category})`,
-          amount: diffPaid
+          amount: diffPaid,
+          orderId: data.id
         });
       }
 
@@ -1743,25 +1751,83 @@
     }
 
     // --- KEUANGAN ---
+    function toggleFinOrderLink() {
+      const isIncome = document.getElementById('fin-type').value === 'Pemasukan';
+      document.getElementById('fin-order-wrap').classList.toggle('hidden', !isIncome);
+      document.getElementById('fin-note-wrap').className = isIncome ? 'md:col-span-3' : 'md:col-span-5';
+      if (!isIncome) document.getElementById('fin-order-id').value = '';
+    }
+
+    function populateFinanceOrders() {
+      const select = document.getElementById('fin-order-id');
+      if (!select) return;
+      const currentVal = select.value;
+      const unpaidOrders = orders.filter(o => Math.max(0, (o.total || 0) - (o.paid || 0)) > 0);
+      select.innerHTML = `<option value="">-- Bukan pembayaran invoice --</option>` +
+        unpaidOrders.map(o => {
+          const sisa = Math.max(0, (o.total || 0) - (o.paid || 0));
+          return `<option value="${o.id}">${o.invoice} - ${o.customer} (Sisa: ${fmtRp(sisa)})</option>`;
+        }).join('');
+      if (unpaidOrders.some(o => o.id === currentVal)) select.value = currentVal;
+    }
+
+    function onFinOrderSelect() {
+      const orderId = document.getElementById('fin-order-id').value;
+      if (!orderId) return;
+      const o = orders.find(x => x.id === orderId);
+      if (!o) return;
+      const sisa = Math.max(0, (o.total || 0) - (o.paid || 0));
+      document.getElementById('fin-category').value = 'Pembayaran Order';
+      document.getElementById('fin-note').value = `${o.invoice} - ${o.customer} (${o.category})`;
+      document.getElementById('fin-amount').value = sisa;
+    }
+
     document.getElementById('finance-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      finances.unshift({
+      const type = document.getElementById('fin-type').value;
+      const amount = Number(document.getElementById('fin-amount').value) || 0;
+      const linkedOrderId = type === 'Pemasukan' ? document.getElementById('fin-order-id').value : '';
+
+      const finData = {
         id: Date.now().toString(),
         date: document.getElementById('fin-date').value,
-        type: document.getElementById('fin-type').value,
+        type,
         category: document.getElementById('fin-category').value.trim(),
         note: document.getElementById('fin-note').value.trim(),
-        amount: Number(document.getElementById('fin-amount').value)
-      });
+        amount,
+        orderId: linkedOrderId || ''
+      };
+
+      finances.unshift(finData);
+
+      // Otomatis kurangi sisa tagihan pada order yang ditautkan
+      if (linkedOrderId) {
+        const idx = orders.findIndex(o => o.id === linkedOrderId);
+        if (idx !== -1) {
+          orders[idx].paid = (Number(orders[idx].paid) || 0) + amount;
+          const sisaBaru = Math.max(0, (orders[idx].total || 0) - orders[idx].paid);
+          showToast(`Kas masuk dicatat! Sisa tagihan ${orders[idx].invoice}: ${sisaBaru > 0 ? fmtRp(sisaBaru) : 'LUNAS'}`);
+        }
+      } else {
+        showToast('Transaksi kas ditambahkan!');
+      }
+
       saveData();
       document.getElementById('finance-form').reset();
       document.getElementById('fin-date').value = todayISO();
+      toggleFinOrderLink();
       renderAll();
-      showToast('Transaksi kas ditambahkan!');
     });
 
     function deleteFinance(id) {
-      if (!confirm('Hapus transaksi ini?')) return;
+      if (!confirm('Hapus transaksi ini? Jika tertaut ke invoice, sisa tagihan invoice akan dikembalikan.')) return;
+      const target = finances.find(x => x.id === id);
+      if (target && target.orderId && target.type === 'Pemasukan') {
+        const idx = orders.findIndex(o => o.id === target.orderId);
+        if (idx !== -1) {
+          orders[idx].paid = Math.max(0, (Number(orders[idx].paid) || 0) - (Number(target.amount) || 0));
+        }
+      }
       finances = finances.filter(x => x.id !== id);
       saveData();
       renderAll();
@@ -1769,6 +1835,7 @@
     }
 
     function renderFinance() {
+      populateFinanceOrders();
       const month = document.getElementById('fin-filter-month').value;
       const filtered = month ? finances.filter(f => f.date.startsWith(month)) : finances;
       let totalIn = 0, totalOut = 0;
@@ -1803,38 +1870,40 @@
       showToast('Laporan CSV diunduh!');
     }
 
-    // --- DASHBOARD ---
+   // --- DASHBOARD ---
     function renderDashboard() {
       const omzet = orders.reduce((s, o) => s + (o.total || 0), 0);
       const unpaid = orders.reduce((s, o) => s + Math.max(0, (o.total || 0) - (o.paid || 0)), 0);
-      const totalIn = finances.filter(f => f.type === 'Pemasukan').reduce((s, f) => s + f.amount, 0);
-      const totalOut = finances.filter(f => f.type === 'Pengeluaran').reduce((s, f) => s + f.amount, 0);
+      const income = finances.filter(f => f.type === 'Pemasukan').reduce((s, f) => s + (f.amount || 0), 0);
+      const expense = finances.filter(f => f.type === 'Pengeluaran').reduce((s, f) => s + (f.amount || 0), 0);
 
       document.getElementById('dash-omzet').textContent = fmtRp(omzet);
       document.getElementById('dash-order-count').textContent = `${orders.length} order tercatat`;
-      document.getElementById('dash-income').textContent = fmtRp(totalIn);
-      document.getElementById('dash-expense').textContent = fmtRp(totalOut);
-      document.getElementById('dash-balance').textContent = fmtRp(totalIn - totalOut);
-      document.getElementById('dash-unpaid-note').textContent = `Sisa tagihan pelanggan: ${fmtRp(unpaid)}`;
+      document.getElementById('dash-income').textContent = fmtRp(income);
+      document.getElementById('dash-expense').textContent = fmtRp(expense);
+      document.getElementById('dash-balance').textContent = fmtRp(income - expense);
+      document.getElementById('dash-unpaid-note').textContent = `Piutang pelanggan: ${fmtRp(unpaid)}`;
 
-      const statuses = ['Antrean', 'Proses Produksi', 'Finishing', 'Selesai', 'Diambil'];
-      document.getElementById('dash-status-pills').innerHTML = statuses.map(st => {
-        const cnt = orders.filter(o => o.status === st).length;
-        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#e8e0d4] text-stone-700 font-medium">${st}: <strong class="text-teal-700">${cnt}</strong></span>`;
+      const statusList = ['Antrean', 'Proses Produksi', 'Finishing', 'Selesai', 'Diambil'];
+      const pills = document.getElementById('dash-status-pills');
+      pills.innerHTML = statusList.map(st => {
+        const count = orders.filter(o => o.status === st).length;
+        return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e8e0d4] text-stone-700 font-semibold">${st} <strong class="text-teal-700">${count}</strong></span>`;
       }).join('');
 
       const recent = orders.slice(0, 5);
-      document.getElementById('dash-recent-orders').innerHTML = recent.length ? recent.map(o => `
+      const tbody = document.getElementById('dash-recent-orders');
+      tbody.innerHTML = recent.length ? recent.map(o => `
         <tr class="hover:bg-[#faf8f5] transition">
-          <td class="p-3 font-semibold text-stone-800">${o.invoice}</td>
-          <td class="p-3">${o.customer}</td>
-          <td class="p-3">${o.category} <span class="text-stone-400">(${o.qty}x)</span></td>
-          <td class="p-3 font-semibold">${fmtRp(o.total)}</td>
-          <td class="p-3">${getStatusBadge(o.status)}</td>
-        </tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-stone-400 text-sm">Belum ada order.</td></tr>`;
+          <td class="p-3 font-semibold text-stone-800 whitespace-nowrap">${o.invoice}</td>
+          <td class="p-3 text-stone-700">${o.customer}</td>
+          <td class="p-3 text-stone-600">${o.category} (${o.qty} pcs)</td>
+          <td class="p-3 font-semibold text-stone-800 whitespace-nowrap">${fmtRp(o.total)}</td>
+          <td class="p-3 whitespace-nowrap">${getStatusBadge(o.status)}</td>
+        </tr>`).join('') : `<tr><td colspan="5" class="p-6 text-center text-stone-400 text-sm">Belum ada order terbaru.</td></tr>`;
     }
 
-    // --- BACKUP ---
+    // --- BACKUP & RESTORE JSON ---
     function exportAllJSON() {
       const payload = { orders, hppList, finances, brand, exportedAt: new Date().toISOString() };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -1859,22 +1928,26 @@
           saveData();
           loadBrandForm();
           renderAll();
-          showToast('Data berhasil di-restore!');
-        } catch {
-          showToast('File JSON tidak valid.', 'error');
+          showToast('Data berhasil di-restore dari file JSON!');
+        } catch (err) {
+          showToast('File JSON tidak valid!', 'error');
         }
       };
       reader.readAsText(file);
+      event.target.value = '';
     }
 
     function clearAllData() {
-      if (!confirm('Yakin hapus SEMUA data order, HPP, dan keuangan?')) return;
-      orders = []; hppList = []; finances = [];
+      if (!confirm('Yakin hapus SEMUA data order, HPP, dan keuangan? Pastikan sudah Backup JSON terlebih dahulu!')) return;
+      orders = [];
+      hppList = [];
+      finances = [];
       saveData();
       renderAll();
-      showToast('Semua data telah dikosongkan.', 'info');
+      showToast('Semua data telah dihapus.', 'info');
     }
 
+    // --- INISIALISASI ---
     function renderAll() {
       renderDashboard();
       renderOrders();
@@ -1883,29 +1956,23 @@
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    // Init
-    document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
     document.getElementById('order-date').value = todayISO();
     document.getElementById('fin-date').value = todayISO();
+
     loadBrandForm();
     loadSheetsConfig();
+    toggleFinOrderLink();
     calcOrderTotal();
     calcHPP();
     renderAll();
 
-    // Auto-Pull otomatis saat aplikasi dibuka
-    if (sheetsConfig.url && sheetsConfig.autoSync) {
+    if (sheetsConfig.autoSync && sheetsConfig.url) {
       pullFromSheets(true);
     }
 
-    // Auto-Pull otomatis saat kembali ke tab/aplikasi
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && sheetsConfig.url && sheetsConfig.autoSync) {
-        pullFromSheets(true);
-      }
-    });
-
-    // Register Service Worker untuk PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
