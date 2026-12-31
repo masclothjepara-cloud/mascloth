@@ -125,7 +125,6 @@
         </div>
       </div>
 
-      <!-- Kartu Statistik -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="warm-card p-5 rounded-2xl relative overflow-hidden">
           <div class="flex items-start justify-between">
@@ -180,7 +179,6 @@
         </div>
       </div>
 
-      <!-- Ringkasan Status Produksi -->
       <div class="warm-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 bg-[#fffdf9]">
         <div class="flex items-center gap-2 text-xs font-bold text-stone-700">
           <i data-lucide="activity" class="w-4 h-4 text-teal-600"></i> Status Produksi Aktif:
@@ -188,7 +186,6 @@
         <div id="dash-status-pills" class="flex flex-wrap gap-2 text-xs"></div>
       </div>
 
-      <!-- Order Terbaru -->
       <div class="warm-card p-5 rounded-2xl">
         <div class="flex items-center justify-between mb-4">
           <h3 class="font-bold text-sm text-stone-800 flex items-center gap-2">
@@ -217,7 +214,7 @@
     <section id="tab-orders" class="hidden space-y-6">
       <div>
         <h2 class="text-xl md:text-2xl font-extrabold text-stone-800 tracking-tight">Pencatatan Order</h2>
-        <p class="text-xs text-stone-500 mt-0.5">Input pesanan baru, rincian ukuran pendek/panjang, dan cetak Nota, Invoice, SPK, atau salin Link Tracking</p>
+        <p class="text-xs text-stone-500 mt-0.5">Mendukung mode pakaian (S–4XL pendek/panjang) dan mode cepat non-ukuran (Bendera, Umbul-umbul, Banner / Percetakan)</p>
       </div>
 
       <form id="order-form" class="warm-card p-5 md:p-6 rounded-2xl space-y-5">
@@ -238,7 +235,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-600 mb-1.5">Kategori / Produk</label>
-            <select id="order-category" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm">
+            <select id="order-category" onchange="toggleOrderMode()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm">
               <option>Kaos</option>
               <option>Kaos Polo</option>
               <option>PDH</option>
@@ -251,7 +248,7 @@
           </div>
           <div class="md:col-span-2">
             <label class="block text-xs font-semibold text-stone-600 mb-1.5">Detail Spesifikasi / Catatan Produksi</label>
-            <input type="text" id="order-detail" placeholder="Cth: Cotton Combed 30s hitam, sablon plastisol depan belakang" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
+            <input type="text" id="order-detail" placeholder="Cth: Cotton Combed 30s hitam, sablon plastisol / Bahan Flexy 280gr" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
           </div>
         </div>
 
@@ -267,42 +264,21 @@
           </div>
         </div>
 
-        <!-- Rincian Jumlah Per Size -->
-        <div class="border-t border-[#ede7dd] pt-4 space-y-4">
+        <!-- Rincian Jumlah Per Size (Mode Pakaian) -->
+        <div id="order-size-section" class="border-t border-[#ede7dd] pt-4 space-y-4">
           <div>
             <div class="flex items-center justify-between mb-2">
               <p class="text-xs font-bold text-stone-700 uppercase tracking-wider">1. Jumlah Lengan Pendek / Reguler (Per Size)</p>
               <span id="badge-short-total" class="text-xs font-bold text-stone-700 bg-stone-100 px-2.5 py-0.5 rounded-full">0 pcs</span>
             </div>
             <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
-              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-stone-700 mb-1">S</label>
-                <input type="number" id="qty-s" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" />
-              </div>
-              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-stone-700 mb-1">M</label>
-                <input type="number" id="qty-m" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" />
-              </div>
-              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-stone-700 mb-1">L</label>
-                <input type="number" id="qty-l" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" />
-              </div>
-              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-stone-700 mb-1">XL</label>
-                <input type="number" id="qty-xl" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" />
-              </div>
-              <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-amber-800 mb-1">XXL</label>
-                <input type="number" id="qty-xxl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-amber-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-amber-800 mb-1">3XL</label>
-                <input type="number" id="qty-3xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-amber-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-amber-800 mb-1">4XL</label>
-                <input type="number" id="qty-4xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-amber-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
+              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center"><label class="block text-xs font-bold text-stone-700 mb-1">S</label><input type="number" id="qty-s" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" /></div>
+              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center"><label class="block text-xs font-bold text-stone-700 mb-1">M</label><input type="number" id="qty-m" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" /></div>
+              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center"><label class="block text-xs font-bold text-stone-700 mb-1">L</label><input type="number" id="qty-l" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" /></div>
+              <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-2 text-center"><label class="block text-xs font-bold text-stone-700 mb-1">XL</label><input type="number" id="qty-xl" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-1.5 py-1 text-sm text-center font-semibold" /></div>
+              <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-amber-800 mb-1">XXL</label><input type="number" id="qty-xxl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-amber-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-amber-800 mb-1">3XL</label><input type="number" id="qty-3xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-amber-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-amber-800 mb-1">4XL</label><input type="number" id="qty-4xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-amber-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
             </div>
           </div>
 
@@ -312,34 +288,13 @@
               <span id="badge-long-total" class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">0 pcs</span>
             </div>
             <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
-              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-teal-900 mb-1">S</label>
-                <input type="number" id="lqty-s" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-teal-900 mb-1">M</label>
-                <input type="number" id="lqty-m" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-teal-900 mb-1">L</label>
-                <input type="number" id="lqty-l" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-teal-900 mb-1">XL</label>
-                <input type="number" id="lqty-xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-orange-900 mb-1">XXL</label>
-                <input type="number" id="lqty-xxl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-orange-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-orange-900 mb-1">3XL</label>
-                <input type="number" id="lqty-3xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-orange-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
-              <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-2 text-center">
-                <label class="block text-xs font-bold text-orange-900 mb-1">4XL</label>
-                <input type="number" id="lqty-4xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-orange-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" />
-              </div>
+              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-teal-900 mb-1">S</label><input type="number" id="lqty-s" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-teal-900 mb-1">M</label><input type="number" id="lqty-m" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-teal-900 mb-1">L</label><input type="number" id="lqty-l" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-teal-50/60 border border-teal-200/80 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-teal-900 mb-1">XL</label><input type="number" id="lqty-xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-teal-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-orange-900 mb-1">XXL</label><input type="number" id="lqty-xxl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-orange-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-orange-900 mb-1">3XL</label><input type="number" id="lqty-3xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-orange-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
+              <div class="bg-orange-50/70 border border-orange-200 rounded-xl p-2 text-center"><label class="block text-xs font-bold text-orange-900 mb-1">4XL</label><input type="number" id="lqty-4xl" min="0" value="0" oninput="calcOrderTotal()" class="w-full border border-orange-300 rounded-lg px-1.5 py-1 text-sm text-center bg-white font-semibold" /></div>
             </div>
           </div>
 
@@ -371,6 +326,26 @@
               <div class="text-[11px] text-right text-teal-800">Subtotal: <strong id="sub-long-addon">Rp 0</strong></div>
             </div>
           </div>
+        </div>
+
+        <!-- Rincian Produk Non-Ukuran (Mode Cepat Percetakan) -->
+        <div id="order-nonsize-section" class="hidden border-t border-[#ede7dd] pt-4 space-y-3">
+          <p class="text-xs font-bold text-teal-800 uppercase tracking-wider">Rincian Produk Non-Ukuran (Satuan / Percetakan)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-3">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Jumlah (Qty / Pcs)</label>
+              <input type="number" id="ns-qty" min="0" value="0" oninput="calcOrderTotal()" class="warm-input w-full rounded-lg px-2.5 py-1.5 text-sm font-semibold" />
+            </div>
+            <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-3">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Ukuran / Dimensi (Opsional)</label>
+              <input type="text" id="ns-dim" placeholder="Cth: 2x1 m / 90x60 cm" class="warm-input w-full rounded-lg px-2.5 py-1.5 text-sm" />
+            </div>
+            <div class="bg-[#faf8f5] border border-[#e8e0d4] rounded-xl p-3">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Harga Satuan (Rp)</label>
+              <input type="number" id="ns-price" min="0" value="0" oninput="calcOrderTotal()" placeholder="Harga/pcs" class="warm-input w-full rounded-lg px-2.5 py-1.5 text-sm" />
+            </div>
+          </div>
+          <div class="text-xs text-right text-stone-500">Subtotal Item: <strong id="ns-sub" class="text-teal-700">Rp 0</strong></div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 border-t border-[#ede7dd] pt-4">
@@ -425,7 +400,7 @@
               <tr>
                 <th class="p-3 rounded-l-lg">Invoice</th>
                 <th class="p-3">Pelanggan</th>
-                <th class="p-3">Produk & Rekap Size</th>
+                <th class="p-3">Produk & Rekap Size / Dimensi</th>
                 <th class="p-3">Total</th>
                 <th class="p-3">Sisa Bayar</th>
                 <th class="p-3">Status</th>
@@ -462,22 +437,10 @@
           <div class="border-t border-[#ede7dd] pt-3.5 space-y-3">
             <p class="text-xs font-bold text-stone-500 uppercase tracking-wider">Komponen Biaya Total (Per Batch)</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="block text-xs text-stone-600 mb-1">Bahan Baku Utama (Rp)</label>
-                <input type="number" id="hpp-material" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs text-stone-600 mb-1">Sablon / Bordir / Cetak (Rp)</label>
-                <input type="number" id="hpp-print" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs text-stone-600 mb-1">Tenaga Kerja / Jahit / Potong (Rp)</label>
-                <input type="number" id="hpp-labor" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs text-stone-600 mb-1">Overhead, Listrik & Kemasan (Rp)</label>
-                <input type="number" id="hpp-overhead" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-              </div>
+              <div><label class="block text-xs text-stone-600 mb-1">Bahan Baku Utama (Rp)</label><input type="number" id="hpp-material" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+              <div><label class="block text-xs text-stone-600 mb-1">Sablon / Bordir / Cetak (Rp)</label><input type="number" id="hpp-print" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+              <div><label class="block text-xs text-stone-600 mb-1">Tenaga Kerja / Jahit / Potong (Rp)</label><input type="number" id="hpp-labor" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+              <div><label class="block text-xs text-stone-600 mb-1">Overhead, Listrik & Kemasan (Rp)</label><input type="number" id="hpp-overhead" min="0" value="0" oninput="calcHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
             </div>
           </div>
 
@@ -524,7 +487,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl md:text-2xl font-extrabold text-stone-800 tracking-tight">Laporan Keuangan & Buku Kas</h2>
-          <p class="text-xs text-stone-500 mt-0.5">Catat arus kas masuk/keluar — uang masuk dapat ditautkan langsung ke Invoice agar sisa tagihan otomatis berkurang</p>
+          <p class="text-xs text-stone-500 mt-0.5">Uang masuk dapat ditautkan langsung ke Invoice agar sisa tagihan otomatis berkurang</p>
         </div>
         <div class="flex gap-2">
           <input type="month" id="fin-filter-month" onchange="renderFinance()" class="warm-input rounded-xl px-3 py-1.5 text-sm" />
@@ -570,18 +533,9 @@
       </form>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="warm-card p-4 rounded-2xl">
-          <p class="text-xs font-semibold text-stone-500">Total Pemasukan (Filter)</p>
-          <p id="fin-total-in" class="text-lg font-extrabold text-emerald-600 mt-1">Rp 0</p>
-        </div>
-        <div class="warm-card p-4 rounded-2xl">
-          <p class="text-xs font-semibold text-stone-500">Total Pengeluaran (Filter)</p>
-          <p id="fin-total-out" class="text-lg font-extrabold text-rose-600 mt-1">Rp 0</p>
-        </div>
-        <div class="warm-card p-4 rounded-2xl">
-          <p class="text-xs font-semibold text-stone-500">Arus Kas Bersih (Filter)</p>
-          <p id="fin-total-net" class="text-lg font-extrabold text-teal-700 mt-1">Rp 0</p>
-        </div>
+        <div class="warm-card p-4 rounded-2xl"><p class="text-xs font-semibold text-stone-500">Total Pemasukan (Filter)</p><p id="fin-total-in" class="text-lg font-extrabold text-emerald-600 mt-1">Rp 0</p></div>
+        <div class="warm-card p-4 rounded-2xl"><p class="text-xs font-semibold text-stone-500">Total Pengeluaran (Filter)</p><p id="fin-total-out" class="text-lg font-extrabold text-rose-600 mt-1">Rp 0</p></div>
+        <div class="warm-card p-4 rounded-2xl"><p class="text-xs font-semibold text-stone-500">Arus Kas Bersih (Filter)</p><p id="fin-total-net" class="text-lg font-extrabold text-teal-700 mt-1">Rp 0</p></div>
       </div>
 
       <div class="warm-card p-5 rounded-2xl">
@@ -611,32 +565,16 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Identitas & Logo Usaha -->
         <form id="brand-form" class="warm-card p-5 md:p-6 rounded-2xl space-y-4">
           <h3 class="font-bold text-sm text-stone-800 border-b border-[#ede7dd] pb-2.5 flex items-center gap-2">
             <i data-lucide="store" class="w-4 h-4 text-teal-600"></i> Identitas & Logo Usaha
           </h3>
           <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 mb-1">Nama Usaha / Brand</label>
-              <input type="text" id="brand-name" placeholder="Cth: Mascloth Jepara" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 mb-1">Tagline / Subjudul (Opsional)</label>
-              <input type="text" id="brand-tagline" placeholder="Cth: Konveksi, Sablon, Bordir & Percetakan" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 mb-1">Alamat</label>
-              <input type="text" id="brand-address" placeholder="Cth: Desa Wonorejo, Kec. Jepara, Kab. Jepara" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 mb-1">No. WhatsApp / Telepon</label>
-              <input type="text" id="brand-phone" placeholder="Cth: 0812-3456-7890" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-stone-600 mb-1">Info Rekening / Pembayaran</label>
-              <input type="text" id="brand-bank" placeholder="Cth: BRI 1234-5678-9012 a.n. Nama Anda" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Nama Usaha / Brand</label><input type="text" id="brand-name" placeholder="Cth: Mascloth Jepara" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Tagline / Subjudul (Opsional)</label><input type="text" id="brand-tagline" placeholder="Cth: Konveksi, Sablon, Bordir & Percetakan" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Alamat</label><input type="text" id="brand-address" placeholder="Cth: Desa Wonorejo, Kec. Jepara, Kab. Jepara" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">No. WhatsApp / Telepon</label><input type="text" id="brand-phone" placeholder="Cth: 0812-3456-7890" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Info Rekening / Pembayaran</label><input type="text" id="brand-bank" placeholder="Cth: BRI 1234-5678-9012 a.n. Nama Anda" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
             <div>
               <label class="block text-xs font-semibold text-stone-600 mb-1">Upload Logo Usaha (PNG/JPG)</label>
               <div class="flex items-center gap-3">
@@ -651,7 +589,6 @@
           <button type="submit" class="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">Simpan Identitas Usaha</button>
         </form>
 
-        <!-- Integrasi Google Sheets & Backup JSON -->
         <div class="space-y-6">
           <div class="warm-card p-5 md:p-6 rounded-2xl space-y-4">
             <h3 class="font-bold text-sm text-stone-800 border-b border-[#ede7dd] pb-2.5 flex items-center gap-2">
@@ -667,12 +604,8 @@
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="saveSheetsConfig()" class="px-3.5 py-2 bg-stone-800 hover:bg-stone-900 text-white rounded-xl text-xs font-semibold transition">Simpan URL</button>
-              <button type="button" onclick="pushToSheets(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold transition">
-                <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Push ke Sheets
-              </button>
-              <button type="button" onclick="pullFromSheets(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold transition">
-                <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i> Pull dari Sheets
-              </button>
+              <button type="button" onclick="pushToSheets(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold transition"><i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Push ke Sheets</button>
+              <button type="button" onclick="pullFromSheets(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold transition"><i data-lucide="download-cloud" class="w-3.5 h-3.5"></i> Pull dari Sheets</button>
             </div>
             <p id="sheets-msg" class="text-xs text-stone-500">Status: Siap menyinkronkan data.</p>
           </div>
@@ -681,7 +614,7 @@
             <h3 class="font-bold text-sm text-stone-800 border-b border-[#ede7dd] pb-2.5 flex items-center gap-2">
               <i data-lucide="hard-drive-download" class="w-4 h-4 text-amber-600"></i> Backup & Restore File JSON
             </h3>
-            <p class="text-xs text-stone-600">Unduh salinan data (termasuk identitas usaha, order, HPP, dan keuangan) sebagai cadangan offline.</p>
+            <p class="text-xs text-stone-600">Unduh salinan data sebagai cadangan offline.</p>
             <div class="flex flex-wrap gap-3">
               <button onclick="exportAllJSON()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-xl text-xs font-semibold transition">Download Backup (.json)</button>
               <label class="cursor-pointer bg-stone-100 hover:bg-stone-200 text-stone-800 px-4 py-2 rounded-xl text-xs font-semibold border border-[#dfd7cb] transition">
@@ -705,18 +638,10 @@
       <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-[#fffcf7] border-b border-[#ede7dd]">
         <h3 id="doc-modal-title" class="font-bold text-stone-800 text-sm">Preview Dokumen</h3>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="copyDocWAText()" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Teks WA
-          </button>
-          <button onclick="copyDocPNG()" class="inline-flex items-center gap-1 bg-teal-600 hover:bg-teal-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
-            <i data-lucide="image" class="w-3.5 h-3.5"></i> Copy PNG
-          </button>
-          <button onclick="downloadDocPNG()" class="inline-flex items-center gap-1 bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i> PNG
-          </button>
-          <button onclick="window.print()" class="inline-flex items-center gap-1 bg-stone-800 hover:bg-stone-900 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition">
-            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak
-          </button>
+          <button onclick="copyDocWAText()" class="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Teks WA</button>
+          <button onclick="copyDocPNG()" class="inline-flex items-center gap-1 bg-teal-600 hover:bg-teal-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition"><i data-lucide="image" class="w-3.5 h-3.5"></i> Copy PNG</button>
+          <button onclick="downloadDocPNG()" class="inline-flex items-center gap-1 bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition"><i data-lucide="download" class="w-3.5 h-3.5"></i> PNG</button>
+          <button onclick="window.print()" class="inline-flex items-center gap-1 bg-stone-800 hover:bg-stone-900 text-white px-2.5 py-1.5 rounded-lg text-xs font-semibold transition"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak</button>
           <button onclick="closeDocModal()" class="text-stone-400 hover:text-stone-700 text-xl leading-none px-1.5">&times;</button>
         </div>
       </div>
@@ -740,50 +665,28 @@
       <form id="hpp-edit-form" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
         <input type="hidden" id="edit-hpp-id" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-stone-600 mb-1">Nama Produk / Batch</label>
-            <input type="text" id="edit-hpp-name" required class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-stone-600 mb-1">Jumlah Produksi (Pcs)</label>
-            <input type="number" id="edit-hpp-qty" min="1" required oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-          </div>
+          <div><label class="block text-xs font-semibold text-stone-600 mb-1">Nama Produk / Batch</label><input type="text" id="edit-hpp-name" required class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+          <div><label class="block text-xs font-semibold text-stone-600 mb-1">Jumlah Produksi (Pcs)</label><input type="number" id="edit-hpp-qty" min="1" required oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
         </div>
-
         <div class="border-t border-[#ede7dd] pt-3 space-y-3">
           <p class="text-xs font-bold text-stone-500 uppercase tracking-wider">Komponen Biaya Total (Per Batch)</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-stone-600 mb-1">Bahan Baku Utama (Rp)</label>
-              <input type="number" id="edit-hpp-material" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs text-stone-600 mb-1">Sablon / Bordir / Cetak (Rp)</label>
-              <input type="number" id="edit-hpp-print" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs text-stone-600 mb-1">Tenaga Kerja / Jahit / Potong (Rp)</label>
-              <input type="number" id="edit-hpp-labor" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs text-stone-600 mb-1">Overhead, Listrik & Kemasan (Rp)</label>
-              <input type="number" id="edit-hpp-overhead" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
-            </div>
+            <div><label class="block text-xs text-stone-600 mb-1">Bahan Baku Utama (Rp)</label><input type="number" id="edit-hpp-material" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs text-stone-600 mb-1">Sablon / Bordir / Cetak (Rp)</label><input type="number" id="edit-hpp-print" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs text-stone-600 mb-1">Tenaga Kerja / Jahit / Potong (Rp)</label><input type="number" id="edit-hpp-labor" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
+            <div><label class="block text-xs text-stone-600 mb-1">Overhead, Listrik & Kemasan (Rp)</label><input type="number" id="edit-hpp-overhead" min="0" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" /></div>
           </div>
         </div>
-
         <div class="border-t border-[#ede7dd] pt-3">
           <label class="block text-xs font-semibold text-stone-600 mb-1">Target Margin Keuntungan (%)</label>
           <input type="number" id="edit-hpp-margin" min="0" max="500" oninput="calcEditHPP()" class="warm-input w-full rounded-xl px-3.5 py-2 text-sm" />
         </div>
-
         <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 space-y-1 text-sm">
           <div class="flex justify-between"><span>Total Biaya Produksi:</span> <strong id="edit-res-hpp-total">Rp 0</strong></div>
           <div class="flex justify-between"><span>HPP per Pcs:</span> <strong id="edit-res-hpp-unit">Rp 0</strong></div>
           <div class="flex justify-between text-teal-800"><span>Saran Harga Jual / Pcs:</span> <strong id="edit-res-hpp-sell">Rp 0</strong></div>
           <div class="flex justify-between text-emerald-700"><span>Estimasi Laba / Pcs:</span> <strong id="edit-res-hpp-profit">Rp 0</strong></div>
         </div>
-
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeHPPModal()" class="px-4 py-2 border border-[#dfd7cb] rounded-xl text-sm hover:bg-stone-50">Batal</button>
           <button type="submit" class="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-xl text-sm">Simpan Perubahan</button>
@@ -791,13 +694,14 @@
       </form>
     </div>
   </div>
-
   <script>
     const KEY_ORDERS = 'app_orders_v1';
     const KEY_HPP = 'app_hpp_v1';
     const KEY_FINANCE = 'app_finance_v1';
     const KEY_BRAND = 'app_brand_v1';
     const KEY_SHEETS = 'app_sheets_config_v1';
+
+    const NON_SIZE_CATEGORIES = ['Bendera', 'Umbul-umbul', 'Banner / Percetakan', 'Lainnya'];
 
     let orders = JSON.parse(localStorage.getItem(KEY_ORDERS)) || [];
     let hppList = JSON.parse(localStorage.getItem(KEY_HPP)) || [];
@@ -814,6 +718,18 @@
 
     const fmtRp = (n) => 'Rp ' + (Number(n) || 0).toLocaleString('id-ID');
     const todayISO = () => new Date().toISOString().split('T')[0];
+
+    function isNonSizeCategory(cat) {
+      return NON_SIZE_CATEGORIES.includes(cat);
+    }
+
+    function toggleOrderMode() {
+      const cat = document.getElementById('order-category').value;
+      const nonSize = isNonSizeCategory(cat);
+      document.getElementById('order-size-section').classList.toggle('hidden', nonSize);
+      document.getElementById('order-nonsize-section').classList.toggle('hidden', !nonSize);
+      calcOrderTotal();
+    }
 
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
@@ -1069,6 +985,31 @@
     }
 
     function calcOrderTotal() {
+      const cat = document.getElementById('order-category').value;
+      const extra = Number(document.getElementById('order-extra').value) || 0;
+      const paid = Number(document.getElementById('order-paid').value) || 0;
+
+      if (isNonSizeCategory(cat)) {
+        const nsQty = Number(document.getElementById('ns-qty').value) || 0;
+        const nsPrice = Number(document.getElementById('ns-price').value) || 0;
+        const nsDim = document.getElementById('ns-dim').value.trim();
+        const nsSub = nsQty * nsPrice;
+        const total = nsSub + extra;
+        const sisa = Math.max(0, total - paid);
+
+        document.getElementById('ns-sub').textContent = fmtRp(nsSub);
+        document.getElementById('order-total-qty').textContent = `${nsQty} pcs`;
+        document.getElementById('order-total-rp').textContent = fmtRp(total);
+        document.getElementById('order-sisa-rp').textContent = fmtRp(sisa);
+
+        return {
+          isNonSize: true, dim: nsDim, unitPrice: nsPrice,
+          qty: nsQty, shortTotal: 0, longTotal: 0, longAddonPrice: 0, longAddonSub: 0,
+          extra, paid, total,
+          sizeBreakdown: {}, longSizeBreakdown: {}, sizes: {}
+        };
+      }
+
       const sQ = Number(document.getElementById('qty-s').value) || 0;
       const mQ = Number(document.getElementById('qty-m').value) || 0;
       const lQ = Number(document.getElementById('qty-l').value) || 0;
@@ -1099,9 +1040,6 @@
       const xl4P = Number(document.getElementById('price-4xl').value) || 0;
       const longAddonP = Number(document.getElementById('price-long-addon').value) || 0;
 
-      const extra = Number(document.getElementById('order-extra').value) || 0;
-      const paid = Number(document.getElementById('order-paid').value) || 0;
-
       const sxlSub = sxlQ * sxlP;
       const xxlSub = totXxlQ * xxlP;
       const xl3Sub = tot3xlQ * xl3P;
@@ -1131,6 +1069,7 @@
       document.getElementById('order-sisa-rp').textContent = fmtRp(sisa);
 
       return {
+        isNonSize: false, dim: '', unitPrice: 0,
         qty: totalQty, shortTotal, longTotal, longAddonPrice: longAddonP, longAddonSub,
         extra, paid, total,
         sizeBreakdown: { s: sQ, m: mQ, l: lQ, xl: xlQ, xxl: xxlQ, x3l: xl3Q, x4l: xl4Q },
@@ -1158,6 +1097,7 @@
     }
 
     function formatSizeBreakdownText(o) {
+      if (o.isNonSize) return o.dim ? `Ukuran: ${o.dim}` : `${o.qty} pcs`;
       const shortStr = formatSingleBreakdown(o.sizeBreakdown);
       const longStr = formatSingleBreakdown(o.longSizeBreakdown);
       if (shortStr && longStr) return `Pendek (${shortStr}) • Panjang (${longStr})`;
@@ -1179,7 +1119,7 @@
       const editId = document.getElementById('order-edit-id').value;
       const calc = calcOrderTotal();
       if (calc.qty <= 0) {
-        showToast('Isi minimal 1 jumlah (Qty) pada salah satu ukuran.', 'error');
+        showToast('Isi minimal 1 jumlah (Qty) pesanan.', 'error');
         return;
       }
 
@@ -1192,6 +1132,9 @@
         category: document.getElementById('order-category').value,
         detail: document.getElementById('order-detail').value.trim(),
         design: currentDesignData,
+        isNonSize: !!calc.isNonSize,
+        dim: calc.dim || '',
+        unitPrice: calc.unitPrice || 0,
         sizeBreakdown: calc.sizeBreakdown,
         longSizeBreakdown: calc.longSizeBreakdown,
         shortTotal: calc.shortTotal,
@@ -1241,11 +1184,13 @@
       [
         'qty-s','qty-m','qty-l','qty-xl','qty-xxl','qty-3xl','qty-4xl',
         'lqty-s','lqty-m','lqty-l','lqty-xl','lqty-xxl','lqty-3xl','lqty-4xl',
-        'price-sxl','price-xxl','price-3xl','price-4xl','price-long-addon','order-extra','order-paid'
+        'price-sxl','price-xxl','price-3xl','price-4xl','price-long-addon',
+        'ns-qty','ns-price','order-extra','order-paid'
       ].forEach(id => { document.getElementById(id).value = 0; });
+      document.getElementById('ns-dim').value = '';
       document.getElementById('order-submit-btn').textContent = 'Simpan Order';
       clearDesignPreview();
-      calcOrderTotal();
+      toggleOrderMode();
     }
 
     function editOrder(id) {
@@ -1261,29 +1206,36 @@
       currentDesignData = o.design || '';
       showDesignPreview(currentDesignData);
 
-      const b = o.sizeBreakdown || { s: 0, m: 0, l: o.sizes?.sxl?.qty || o.qty || 0, xl: 0, xxl: o.sizes?.xxl?.qty || 0, x3l: o.sizes?.x3l?.qty || 0, x4l: o.sizes?.x4l?.qty || 0 };
-      document.getElementById('qty-s').value = b.s || 0;
-      document.getElementById('qty-m').value = b.m || 0;
-      document.getElementById('qty-l').value = b.l || 0;
-      document.getElementById('qty-xl').value = b.xl || 0;
-      document.getElementById('qty-xxl').value = b.xxl || 0;
-      document.getElementById('qty-3xl').value = b.x3l || 0;
-      document.getElementById('qty-4xl').value = b.x4l || 0;
+      toggleOrderMode();
+      if (o.isNonSize) {
+        document.getElementById('ns-qty').value = o.qty || 0;
+        document.getElementById('ns-price').value = o.unitPrice || 0;
+        document.getElementById('ns-dim').value = o.dim || '';
+      } else {
+        const b = o.sizeBreakdown || { s: 0, m: 0, l: o.sizes?.sxl?.qty || o.qty || 0, xl: 0, xxl: o.sizes?.xxl?.qty || 0, x3l: o.sizes?.x3l?.qty || 0, x4l: o.sizes?.x4l?.qty || 0 };
+        document.getElementById('qty-s').value = b.s || 0;
+        document.getElementById('qty-m').value = b.m || 0;
+        document.getElementById('qty-l').value = b.l || 0;
+        document.getElementById('qty-xl').value = b.xl || 0;
+        document.getElementById('qty-xxl').value = b.xxl || 0;
+        document.getElementById('qty-3xl').value = b.x3l || 0;
+        document.getElementById('qty-4xl').value = b.x4l || 0;
 
-      const lb = o.longSizeBreakdown || {};
-      document.getElementById('lqty-s').value = lb.s || 0;
-      document.getElementById('lqty-m').value = lb.m || 0;
-      document.getElementById('lqty-l').value = lb.l || 0;
-      document.getElementById('lqty-xl').value = lb.xl || 0;
-      document.getElementById('lqty-xxl').value = lb.xxl || 0;
-      document.getElementById('lqty-3xl').value = lb.x3l || 0;
-      document.getElementById('lqty-4xl').value = lb.x4l || 0;
+        const lb = o.longSizeBreakdown || {};
+        document.getElementById('lqty-s').value = lb.s || 0;
+        document.getElementById('lqty-m').value = lb.m || 0;
+        document.getElementById('lqty-l').value = lb.l || 0;
+        document.getElementById('lqty-xl').value = lb.xl || 0;
+        document.getElementById('lqty-xxl').value = lb.xxl || 0;
+        document.getElementById('lqty-3xl').value = lb.x3l || 0;
+        document.getElementById('lqty-4xl').value = lb.x4l || 0;
 
-      document.getElementById('price-sxl').value = o.sizes?.sxl?.price || o.price || 0;
-      document.getElementById('price-xxl').value = o.sizes?.xxl?.price || 0;
-      document.getElementById('price-3xl').value = o.sizes?.x3l?.price || 0;
-      document.getElementById('price-4xl').value = o.sizes?.x4l?.price || 0;
-      document.getElementById('price-long-addon').value = o.longAddonPrice || 0;
+        document.getElementById('price-sxl').value = o.sizes?.sxl?.price || o.price || 0;
+        document.getElementById('price-xxl').value = o.sizes?.xxl?.price || 0;
+        document.getElementById('price-3xl').value = o.sizes?.x3l?.price || 0;
+        document.getElementById('price-4xl').value = o.sizes?.x4l?.price || 0;
+        document.getElementById('price-long-addon').value = o.longAddonPrice || 0;
+      }
 
       document.getElementById('order-extra').value = o.extra || 0;
       document.getElementById('order-paid').value = o.paid || 0;
@@ -1324,11 +1276,15 @@
         title.textContent = `Nota Ringkas - ${o.invoice}`;
         area.className = 'bg-white shadow-sm border border-stone-200 rounded-xl p-5 w-full max-w-[330px] font-mono text-xs text-stone-800';
         let itemsHtml = '';
-        if (o.sizes?.sxl?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} S-XL (${o.sizes.sxl.qty}x)</span><span>${fmtRp(o.sizes.sxl.qty * o.sizes.sxl.price)}</span></div>`;
-        if (o.sizes?.xxl?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} XXL (${o.sizes.xxl.qty}x)</span><span>${fmtRp(o.sizes.xxl.qty * o.sizes.xxl.price)}</span></div>`;
-        if (o.sizes?.x3l?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} 3XL (${o.sizes.x3l.qty}x)</span><span>${fmtRp(o.sizes.x3l.qty * o.sizes.x3l.price)}</span></div>`;
-        if (o.sizes?.x4l?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} 4XL (${o.sizes.x4l.qty}x)</span><span>${fmtRp(o.sizes.x4l.qty * o.sizes.x4l.price)}</span></div>`;
-        if (longSub > 0) itemsHtml += `<div class="flex justify-between"><span>+Lengan Panjang (${longTot}x)</span><span>${fmtRp(longSub)}</span></div>`;
+        if (o.isNonSize) {
+          itemsHtml += `<div class="flex justify-between"><span>${o.category} (${o.qty}x)</span><span>${fmtRp(o.qty * (o.unitPrice || 0))}</span></div>`;
+        } else {
+          if (o.sizes?.sxl?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} S-XL (${o.sizes.sxl.qty}x)</span><span>${fmtRp(o.sizes.sxl.qty * o.sizes.sxl.price)}</span></div>`;
+          if (o.sizes?.xxl?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} XXL (${o.sizes.xxl.qty}x)</span><span>${fmtRp(o.sizes.xxl.qty * o.sizes.xxl.price)}</span></div>`;
+          if (o.sizes?.x3l?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} 3XL (${o.sizes.x3l.qty}x)</span><span>${fmtRp(o.sizes.x3l.qty * o.sizes.x3l.price)}</span></div>`;
+          if (o.sizes?.x4l?.qty > 0) itemsHtml += `<div class="flex justify-between"><span>${o.category} 4XL (${o.sizes.x4l.qty}x)</span><span>${fmtRp(o.sizes.x4l.qty * o.sizes.x4l.price)}</span></div>`;
+          if (longSub > 0) itemsHtml += `<div class="flex justify-between"><span>+Lengan Panjang (${longTot}x)</span><span>${fmtRp(longSub)}</span></div>`;
+        }
         if (o.extra > 0) itemsHtml += `<div class="flex justify-between"><span>Tambahan</span><span>${fmtRp(o.extra)}</span></div>`;
 
         area.innerHTML = `
@@ -1342,7 +1298,7 @@
           </div>
           <div class="space-y-0.5 border-b border-dashed border-stone-400 pb-2 mb-2">
             <div>Pelanggan: <strong>${o.customer}</strong></div>
-            <div>Size: ${formatSizeBreakdownText(o)}</div>
+            <div>${o.isNonSize ? 'Spek' : 'Size'}: ${formatSizeBreakdownText(o)}</div>
           </div>
           <div class="space-y-1 border-b border-dashed border-stone-400 pb-2 mb-2">
             ${itemsHtml || `<div class="flex justify-between"><span>${o.category} (${o.qty}x)</span><span>${fmtRp(o.total)}</span></div>`}
@@ -1353,18 +1309,20 @@
             <div class="flex justify-between font-bold"><span>Sisa</span><span>${sisa > 0 ? fmtRp(sisa) : 'LUNAS'}</span></div>
           </div>
           ${brand.bank ? `<div class="mt-3 pt-2 border-t border-dashed border-stone-400 text-[10px] text-center">Transfer: ${brand.bank}</div>` : ''}
-          <div class="text-center mt-2 pt-2 border-t border-dashed border-stone-400 text-[11px]">
-            Terima kasih atas pesanannya!
-          </div>`;
+          <div class="text-center mt-2 pt-2 border-t border-dashed border-stone-400 text-[11px]">Terima kasih atas pesanannya!</div>`;
       } else if (type === 'invoice') {
         title.textContent = `Invoice - ${o.invoice}`;
         area.className = 'bg-white shadow-sm border border-stone-200 rounded-xl p-6 w-full text-stone-800';
         let rows = '';
-        if (o.sizes?.sxl?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (S – XL)</td><td class="p-2 border text-center">${o.sizes.sxl.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.sxl.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.sxl.qty * o.sizes.sxl.price)}</td></tr>`;
-        if (o.sizes?.xxl?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (XXL)</td><td class="p-2 border text-center">${o.sizes.xxl.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.xxl.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.xxl.qty * o.sizes.xxl.price)}</td></tr>`;
-        if (o.sizes?.x3l?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (3XL)</td><td class="p-2 border text-center">${o.sizes.x3l.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x3l.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x3l.qty * o.sizes.x3l.price)}</td></tr>`;
-        if (o.sizes?.x4l?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (4XL)</td><td class="p-2 border text-center">${o.sizes.x4l.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x4l.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x4l.qty * o.sizes.x4l.price)}</td></tr>`;
-        if (longSub > 0) rows += `<tr><td class="p-2 border">Tambahan Lengan Panjang</td><td class="p-2 border text-center">${longTot}</td><td class="p-2 border text-right">${fmtRp(o.longAddonPrice || 0)}</td><td class="p-2 border text-right">${fmtRp(longSub)}</td></tr>`;
+        if (o.isNonSize) {
+          rows += `<tr><td class="p-2 border">${o.category}${o.dim ? ` (${o.dim})` : ''}</td><td class="p-2 border text-center">${o.qty}</td><td class="p-2 border text-right">${fmtRp(o.unitPrice || 0)}</td><td class="p-2 border text-right">${fmtRp(o.qty * (o.unitPrice || 0))}</td></tr>`;
+        } else {
+          if (o.sizes?.sxl?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (S – XL)</td><td class="p-2 border text-center">${o.sizes.sxl.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.sxl.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.sxl.qty * o.sizes.sxl.price)}</td></tr>`;
+          if (o.sizes?.xxl?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (XXL)</td><td class="p-2 border text-center">${o.sizes.xxl.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.xxl.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.xxl.qty * o.sizes.xxl.price)}</td></tr>`;
+          if (o.sizes?.x3l?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (3XL)</td><td class="p-2 border text-center">${o.sizes.x3l.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x3l.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x3l.qty * o.sizes.x3l.price)}</td></tr>`;
+          if (o.sizes?.x4l?.qty > 0) rows += `<tr><td class="p-2 border">${o.category} (4XL)</td><td class="p-2 border text-center">${o.sizes.x4l.qty}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x4l.price)}</td><td class="p-2 border text-right">${fmtRp(o.sizes.x4l.qty * o.sizes.x4l.price)}</td></tr>`;
+          if (longSub > 0) rows += `<tr><td class="p-2 border">Tambahan Lengan Panjang</td><td class="p-2 border text-center">${longTot}</td><td class="p-2 border text-right">${fmtRp(o.longAddonPrice || 0)}</td><td class="p-2 border text-right">${fmtRp(longSub)}</td></tr>`;
+        }
         if (o.extra > 0) rows += `<tr><td class="p-2 border" colspan="3">Biaya Tambahan Lainnya</td><td class="p-2 border text-right">${fmtRp(o.extra)}</td></tr>`;
 
         area.innerHTML = `
@@ -1393,22 +1351,15 @@
           </div>
           <table class="w-full text-sm border-collapse mb-4">
             <thead class="bg-stone-100 text-xs uppercase">
-              <tr>
-                <th class="p-2 border text-left">Deskripsi</th>
-                <th class="p-2 border text-center w-16">Qty</th>
-                <th class="p-2 border text-right w-28">Harga</th>
-                <th class="p-2 border text-right w-32">Subtotal</th>
-              </tr>
+              <tr><th class="p-2 border text-left">Deskripsi</th><th class="p-2 border text-center w-16">Qty</th><th class="p-2 border text-right w-28">Harga</th><th class="p-2 border text-right w-32">Subtotal</th></tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
           <div class="bg-stone-50 border rounded-lg p-2.5 text-xs mb-4">
-            <strong>Rekap Ukuran (${o.qty} pcs):</strong> ${formatSizeBreakdownText(o)}
+            <strong>Rekap (${o.qty} pcs):</strong> ${formatSizeBreakdownText(o)}
           </div>
           <div class="flex flex-wrap justify-between items-end gap-4">
-            <div class="text-xs text-stone-600">
-              ${brand.bank ? `<div class="font-semibold text-stone-800">Pembayaran Transfer:</div><div>${brand.bank}</div>` : ''}
-            </div>
+            <div class="text-xs text-stone-600">${brand.bank ? `<div class="font-semibold text-stone-800">Pembayaran Transfer:</div><div>${brand.bank}</div>` : ''}</div>
             <div class="w-64 space-y-1.5 text-sm">
               <div class="flex justify-between"><span>Total Tagihan:</span><strong>${fmtRp(o.total)}</strong></div>
               <div class="flex justify-between text-emerald-700"><span>Sudah Dibayar / DP:</span><span>${fmtRp(o.paid)}</span></div>
@@ -1418,6 +1369,25 @@
       } else if (type === 'spk') {
         title.textContent = `SPK Produksi - ${o.invoice}`;
         area.className = 'bg-white shadow-sm border border-stone-200 rounded-xl p-6 w-full text-stone-800';
+        const spkDetailHtml = o.isNonSize
+          ? `<div class="mb-4 bg-teal-50/70 border border-teal-200 rounded-lg p-3 text-sm">
+              <div class="text-xs font-bold uppercase text-teal-800 mb-1">Spesifikasi Produk Non-Ukuran</div>
+              <div>Jumlah: <strong>${o.qty} pcs</strong> ${o.dim ? `• Ukuran/Dimensi: <strong>${o.dim}</strong>` : ''}</div>
+            </div>`
+          : `<div class="mb-4">
+              <p class="text-xs font-bold uppercase text-stone-600 mb-1.5">Rekapan Jumlah Per Size (Pendek & Panjang)</p>
+              <table class="w-full text-sm text-center border-collapse">
+                <thead class="bg-stone-800 text-white text-xs">
+                  <tr><th class="p-2 border text-left">Jenis Lengan</th><th class="p-2 border">S</th><th class="p-2 border">M</th><th class="p-2 border">L</th><th class="p-2 border">XL</th><th class="p-2 border">XXL</th><th class="p-2 border">3XL</th><th class="p-2 border">4XL</th><th class="p-2 border bg-teal-700">SUBTOTAL</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="p-2 border text-left font-medium">Lengan Pendek</td><td class="p-2 border">${b.s || 0}</td><td class="p-2 border">${b.m || 0}</td><td class="p-2 border">${b.l || 0}</td><td class="p-2 border">${b.xl || 0}</td><td class="p-2 border">${b.xxl || 0}</td><td class="p-2 border">${b.x3l || 0}</td><td class="p-2 border">${b.x4l || 0}</td><td class="p-2 border font-bold bg-stone-50">${shortTot}</td></tr>
+                  <tr><td class="p-2 border text-left font-medium text-teal-800">Lengan Panjang</td><td class="p-2 border">${lb.s || 0}</td><td class="p-2 border">${lb.m || 0}</td><td class="p-2 border">${lb.l || 0}</td><td class="p-2 border">${lb.xl || 0}</td><td class="p-2 border">${lb.xxl || 0}</td><td class="p-2 border">${lb.x3l || 0}</td><td class="p-2 border">${lb.x4l || 0}</td><td class="p-2 border font-bold bg-teal-50 text-teal-800">${longTot}</td></tr>
+                  <tr class="font-bold bg-amber-50 text-stone-900"><td class="p-2 border text-left">TOTAL PER SIZE</td><td class="p-2 border">${(b.s || 0) + (lb.s || 0)}</td><td class="p-2 border">${(b.m || 0) + (lb.m || 0)}</td><td class="p-2 border">${(b.l || 0) + (lb.l || 0)}</td><td class="p-2 border">${(b.xl || 0) + (lb.xl || 0)}</td><td class="p-2 border">${(b.xxl || 0) + (lb.xxl || 0)}</td><td class="p-2 border">${(b.x3l || 0) + (lb.x3l || 0)}</td><td class="p-2 border">${(b.x4l || 0) + (lb.x4l || 0)}</td><td class="p-2 border bg-teal-600 text-white">${o.qty}</td></tr>
+                </tbody>
+              </table>
+            </div>`;
+
         area.innerHTML = `
           <div class="flex justify-between items-center border-b-2 border-stone-800 pb-3 mb-4">
             <div class="flex items-center gap-3">
@@ -1434,59 +1404,7 @@
             <div><span class="text-xs text-stone-500 block">Produk / Kategori</span><strong>${o.category} (${o.qty} pcs)</strong></div>
             <div class="col-span-2"><span class="text-xs text-stone-500 block">Detail Spesifikasi / Catatan</span><strong>${o.detail || '-'}</strong></div>
           </div>
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase text-stone-600 mb-1.5">Rekapan Jumlah Per Size (Pendek & Panjang)</p>
-            <table class="w-full text-sm text-center border-collapse">
-              <thead class="bg-stone-800 text-white text-xs">
-                <tr>
-                  <th class="p-2 border text-left">Jenis Lengan</th>
-                  <th class="p-2 border">S</th>
-                  <th class="p-2 border">M</th>
-                  <th class="p-2 border">L</th>
-                  <th class="p-2 border">XL</th>
-                  <th class="p-2 border">XXL</th>
-                  <th class="p-2 border">3XL</th>
-                  <th class="p-2 border">4XL</th>
-                  <th class="p-2 border bg-teal-700">SUBTOTAL</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="p-2 border text-left font-medium">Lengan Pendek</td>
-                  <td class="p-2 border">${b.s || 0}</td>
-                  <td class="p-2 border">${b.m || 0}</td>
-                  <td class="p-2 border">${b.l || 0}</td>
-                  <td class="p-2 border">${b.xl || 0}</td>
-                  <td class="p-2 border">${b.xxl || 0}</td>
-                  <td class="p-2 border">${b.x3l || 0}</td>
-                  <td class="p-2 border">${b.x4l || 0}</td>
-                  <td class="p-2 border font-bold bg-stone-50">${shortTot}</td>
-                </tr>
-                <tr>
-                  <td class="p-2 border text-left font-medium text-teal-800">Lengan Panjang</td>
-                  <td class="p-2 border">${lb.s || 0}</td>
-                  <td class="p-2 border">${lb.m || 0}</td>
-                  <td class="p-2 border">${lb.l || 0}</td>
-                  <td class="p-2 border">${lb.xl || 0}</td>
-                  <td class="p-2 border">${lb.xxl || 0}</td>
-                  <td class="p-2 border">${lb.x3l || 0}</td>
-                  <td class="p-2 border">${lb.x4l || 0}</td>
-                  <td class="p-2 border font-bold bg-teal-50 text-teal-800">${longTot}</td>
-                </tr>
-                <tr class="font-bold bg-amber-50 text-stone-900">
-                  <td class="p-2 border text-left">TOTAL PER SIZE</td>
-                  <td class="p-2 border">${(b.s || 0) + (lb.s || 0)}</td>
-                  <td class="p-2 border">${(b.m || 0) + (lb.m || 0)}</td>
-                  <td class="p-2 border">${(b.l || 0) + (lb.l || 0)}</td>
-                  <td class="p-2 border">${(b.xl || 0) + (lb.xl || 0)}</td>
-                  <td class="p-2 border">${(b.xxl || 0) + (lb.xxl || 0)}</td>
-                  <td class="p-2 border">${(b.x3l || 0) + (lb.x3l || 0)}</td>
-                  <td class="p-2 border">${(b.x4l || 0) + (lb.x4l || 0)}</td>
-                  <td class="p-2 border bg-teal-600 text-white">${o.qty}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          ${spkDetailHtml}
           <div>
             <p class="text-xs font-bold uppercase text-stone-600 mb-1.5">Desain / Mockup Produksi</p>
             ${o.design
@@ -1520,15 +1438,19 @@
       lines.push(`Tanggal: ${o.date}`);
       lines.push(`Pelanggan: ${o.customer}`);
       lines.push(`Produk: ${o.category} (${o.qty} pcs)`);
-      lines.push(`Rekap Size: ${formatSizeBreakdownText(o)}`);
+      lines.push(`${o.isNonSize ? 'Spek' : 'Rekap Size'}: ${formatSizeBreakdownText(o)}`);
       if (o.detail) lines.push(`Catatan: ${o.detail}`);
       if (activeDocMeta.type !== 'spk') {
         lines.push(`----------------------`);
-        if (o.sizes?.sxl?.qty > 0) lines.push(`S-XL: ${o.sizes.sxl.qty} x ${fmtRp(o.sizes.sxl.price)} = ${fmtRp(o.sizes.sxl.qty * o.sizes.sxl.price)}`);
-        if (o.sizes?.xxl?.qty > 0) lines.push(`XXL: ${o.sizes.xxl.qty} x ${fmtRp(o.sizes.xxl.price)} = ${fmtRp(o.sizes.xxl.qty * o.sizes.xxl.price)}`);
-        if (o.sizes?.x3l?.qty > 0) lines.push(`3XL: ${o.sizes.x3l.qty} x ${fmtRp(o.sizes.x3l.price)} = ${fmtRp(o.sizes.x3l.qty * o.sizes.x3l.price)}`);
-        if (o.sizes?.x4l?.qty > 0) lines.push(`4XL: ${o.sizes.x4l.qty} x ${fmtRp(o.sizes.x4l.price)} = ${fmtRp(o.sizes.x4l.qty * o.sizes.x4l.price)}`);
-        if (longSub > 0) lines.push(`+Lengan Panjang: ${longTot} x ${fmtRp(o.longAddonPrice || 0)} = ${fmtRp(longSub)}`);
+        if (o.isNonSize) {
+          lines.push(`${o.category}: ${o.qty} x ${fmtRp(o.unitPrice || 0)} = ${fmtRp(o.qty * (o.unitPrice || 0))}`);
+        } else {
+          if (o.sizes?.sxl?.qty > 0) lines.push(`S-XL: ${o.sizes.sxl.qty} x ${fmtRp(o.sizes.sxl.price)} = ${fmtRp(o.sizes.sxl.qty * o.sizes.sxl.price)}`);
+          if (o.sizes?.xxl?.qty > 0) lines.push(`XXL: ${o.sizes.xxl.qty} x ${fmtRp(o.sizes.xxl.price)} = ${fmtRp(o.sizes.xxl.qty * o.sizes.xxl.price)}`);
+          if (o.sizes?.x3l?.qty > 0) lines.push(`3XL: ${o.sizes.x3l.qty} x ${fmtRp(o.sizes.x3l.price)} = ${fmtRp(o.sizes.x3l.qty * o.sizes.x3l.price)}`);
+          if (o.sizes?.x4l?.qty > 0) lines.push(`4XL: ${o.sizes.x4l.qty} x ${fmtRp(o.sizes.x4l.price)} = ${fmtRp(o.sizes.x4l.qty * o.sizes.x4l.price)}`);
+          if (longSub > 0) lines.push(`+Lengan Panjang: ${longTot} x ${fmtRp(o.longAddonPrice || 0)} = ${fmtRp(longSub)}`);
+        }
         if (o.extra > 0) lines.push(`Tambahan: ${fmtRp(o.extra)}`);
         lines.push(`----------------------`);
         lines.push(`*Total: ${fmtRp(o.total)}*`);
@@ -1788,7 +1710,7 @@
       const amount = Number(document.getElementById('fin-amount').value) || 0;
       const linkedOrderId = type === 'Pemasukan' ? document.getElementById('fin-order-id').value : '';
 
-      const finData = {
+      finances.unshift({
         id: Date.now().toString(),
         date: document.getElementById('fin-date').value,
         type,
@@ -1796,11 +1718,8 @@
         note: document.getElementById('fin-note').value.trim(),
         amount,
         orderId: linkedOrderId || ''
-      };
+      });
 
-      finances.unshift(finData);
-
-      // Otomatis kurangi sisa tagihan pada order yang ditautkan
       if (linkedOrderId) {
         const idx = orders.findIndex(o => o.id === linkedOrderId);
         if (idx !== -1) {
@@ -1870,7 +1789,7 @@
       showToast('Laporan CSV diunduh!');
     }
 
-   // --- DASHBOARD ---
+    // --- DASHBOARD ---
     function renderDashboard() {
       const omzet = orders.reduce((s, o) => s + (o.total || 0), 0);
       const unpaid = orders.reduce((s, o) => s + Math.max(0, (o.total || 0) - (o.paid || 0)), 0);
@@ -1885,15 +1804,13 @@
       document.getElementById('dash-unpaid-note').textContent = `Piutang pelanggan: ${fmtRp(unpaid)}`;
 
       const statusList = ['Antrean', 'Proses Produksi', 'Finishing', 'Selesai', 'Diambil'];
-      const pills = document.getElementById('dash-status-pills');
-      pills.innerHTML = statusList.map(st => {
+      document.getElementById('dash-status-pills').innerHTML = statusList.map(st => {
         const count = orders.filter(o => o.status === st).length;
         return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e8e0d4] text-stone-700 font-semibold">${st} <strong class="text-teal-700">${count}</strong></span>`;
       }).join('');
 
       const recent = orders.slice(0, 5);
-      const tbody = document.getElementById('dash-recent-orders');
-      tbody.innerHTML = recent.length ? recent.map(o => `
+      document.getElementById('dash-recent-orders').innerHTML = recent.length ? recent.map(o => `
         <tr class="hover:bg-[#faf8f5] transition">
           <td class="p-3 font-semibold text-stone-800 whitespace-nowrap">${o.invoice}</td>
           <td class="p-3 text-stone-700">${o.customer}</td>
@@ -1964,6 +1881,7 @@
 
     loadBrandForm();
     loadSheetsConfig();
+    toggleOrderMode();
     toggleFinOrderLink();
     calcOrderTotal();
     calcHPP();
@@ -1972,6 +1890,12 @@
     if (sheetsConfig.autoSync && sheetsConfig.url) {
       pullFromSheets(true);
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && sheetsConfig.url && sheetsConfig.autoSync) {
+        pullFromSheets(true);
+      }
+    });
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
